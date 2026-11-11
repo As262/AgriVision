@@ -1,0 +1,8 @@
+{
+  "api_import_rss_mb": 66.91,
+  "model_loaded_rss_mb": 221.05,
+  "after_50_inference_and_password_operations_rss_mb": 222.02,
+  "platform": "win32",
+  "budget_mb": 512,
+  "caveat": "Local serial probe, not a Render Linux peak-memory guarantee. Configure one worker and bounded concurrency."
+}

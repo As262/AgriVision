@@ -1,0 +1,208 @@
+{
+  "name": "AgriVision supplied yield model",
+  "version": "original-81e3cdce47e3",
+  "algorithm": "RandomForestRegressor",
+  "trees": 200,
+  "trained": true,
+  "retrained": false,
+  "artifact_size_bytes": 29930618,
+  "artifact_sha256": "81e3cdce47e3844f073528ac74f9c3791a3af4a55adc4350411be7761fd13b2c",
+  "sklearn_version": "1.6.1",
+  "features": [
+    {
+      "name": "crop",
+      "label": "Crop",
+      "type": "select",
+      "options": [
+        "Rice",
+        "Wheat"
+      ]
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+        "Andhra Pradesh",
+        "Arunachal Pradesh",
+        "Assam",
+        "Bihar",
+        "Chhattisgarh",
+        "Delhi",
+        "Goa",
+        "Gujarat",
+        "Haryana",
+        "Himachal Pradesh",
+        "Jammu and Kashmir",
+        "Jharkhand",
+        "Karnataka",
+        "Kerala",
+        "Madhya Pradesh",
+        "Maharashtra",
+        "Manipur",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        "Odisha",
+        "Puducherry",
+        "Punjab",
+        "Sikkim",
+        "Tamil Nadu",
+        "Telangana",
+        "Tripura",
+        "Uttar Pradesh",
+        "Uttarakhand",
+        "West Bengal"
+      ]
+    },
+    {
+      "name": "season",
+      "label": "Season",
+      "type": "select",
+      "options": [
+        "Autumn",
+        "Kharif",
+        "Rabi",
+        "Summer",
+        "Whole Year",
+        "Winter"
+      ]
+    },
+    {
+      "name": "year",
+      "label": "Crop year",
+      "type": "number",
+      "unit": "year",
+      "min": 1997,
+      "max": 2030
+    },
+    {
+      "name": "N",
+      "label": "Soil nitrogen",
+      "type": "number",
+      "unit": "source soil units",
+      "min": 0,
+      "max": 300
+    },
+    {
+      "name": "P",
+      "label": "Soil phosphorus",
+      "type": "number",
+      "unit": "source soil units",
+      "min": 0,
+      "max": 200
+    },
+    {
+      "name": "K",
+      "label": "Soil potassium",
+      "type": "number",
+      "unit": "source soil units",
+      "min": 0,
+      "max": 300
+    },
+    {
+      "name": "pH",
+      "label": "Soil pH",
+      "type": "number",
+      "unit": "pH",
+      "min": 0,
+      "max": 14
+    },
+    {
+      "name": "avg_temp_c",
+      "label": "Average temperature",
+      "type": "number",
+      "unit": "°C",
+      "min": -10,
+      "max": 55
+    },
+    {
+      "name": "total_rainfall_mm",
+      "label": "Total rainfall",
+      "type": "number",
+      "unit": "mm",
+      "min": 0,
+      "max": 10000
+    },
+    {
+      "name": "avg_humidity_percent",
+      "label": "Average humidity",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100
+    }
+  ],
+  "options": {
+    "crop": [
+      "Rice",
+      "Wheat"
+    ],
+    "state": [
+      "Andhra Pradesh",
+      "Arunachal Pradesh",
+      "Assam",
+      "Bihar",
+      "Chhattisgarh",
+      "Delhi",
+      "Goa",
+      "Gujarat",
+      "Haryana",
+      "Himachal Pradesh",
+      "Jammu and Kashmir",
+      "Jharkhand",
+      "Karnataka",
+      "Kerala",
+      "Madhya Pradesh",
+      "Maharashtra",
+      "Manipur",
+      "Meghalaya",
+      "Mizoram",
+      "Nagaland",
+      "Odisha",
+      "Puducherry",
+      "Punjab",
+      "Sikkim",
+      "Tamil Nadu",
+      "Telangana",
+      "Tripura",
+      "Uttar Pradesh",
+      "Uttarakhand",
+      "West Bengal"
+    ],
+    "season": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ]
+  },
+  "yield_unit": "t/ha (inferred; confirm source units)",
+  "metrics": {
+    "status": "diagnostic_only",
+    "sample_count": 1154,
+    "r2": 0.8418700785747145,
+    "mae_t_ha": 0.20120245463463143,
+    "rmse_t_ha": 0.3522359809149554,
+    "method": "State/year/season/crop aggregate Production divided by Area, joined to supplied soil and weather CSVs.",
+    "caveat": "Training code, original split and target unit declaration were not supplied. These source rows may overlap training data. These are diagnostic replay metrics, not held-out accuracy or guaranteed future performance. Yield units inferred from Production/Area; verify source units before operational use.",
+    "process_rss_mb": 207.68,
+    "artifact_sha256": "81e3cdce47e3844f073528ac74f9c3791a3af4a55adc4350411be7761fd13b2c"
+  },
+  "accuracy_status": "No verified held-out accuracy supplied",
+  "limitations": [
+    "Only Rice and Wheat are encoded by the supplied trained model.",
+    "Training-year coverage was not supplied; future-year inputs may extrapolate poorly.",
+    "Nitrogen, phosphorus and potassium units were not declared in the supplied soil CSV. Use its original scale.",
+    "Input ranges are validation safeguards, not claims of model validation across the full range."
+  ],
+  "memory": {
+    "diagnostic_process_rss_mb": 207.68,
+    "budget_mb": 512,
+    "workers": 1,
+    "inference_threads": 1,
+    "caveat": "Measured on local Windows, including replay data. Render Linux API peak RSS must be measured after deployment."
+  }
+}

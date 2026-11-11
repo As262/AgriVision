@@ -1,0 +1,86 @@
+# AgriVision
+
+React/Vite frontend and FastAPI/MongoDB backend using the supplied pretrained yield pipeline. Farmers and citizens have private workspaces; administrators can inspect platform users and prediction activity. The original model is copied byte-for-byte into `backend/models/` and is never retrained.
+
+## Run locally
+
+Requires Node 22.12+ and Python 3.13. From this repository root:
+
+```powershell
+npm ci
+python -m venv .venv
+.venv/Scripts/Activate.ps1
+python -m pip install -r backend/requirements-dev.txt
+Copy-Item backend/.env.example backend/.env
+Copy-Item .env.example .env
+```
+
+Skip either copy if that `.env` already exists. Set backend values locally: `MONGODB_URI`, `MONGODB_DB`, a random `JWT_SECRET` of at least 32 characters, `GOOGLE_CLIENT_ID`, and `FRONTEND_URL=http://localhost:5173`. Set frontend `VITE_API_URL=http://localhost:8000/api` and `VITE_GOOGLE_CLIENT_ID` to the same Google web client ID. Never commit `.env` files. Frontend `VITE_` values are public; Mongo credentials and JWT secrets belong only in the backend.
+
+Start the two processes in separate terminals:
+
+```powershell
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --workers 1
+npm run dev
+```
+
+Open http://localhost:5173. API documentation is at http://127.0.0.1:8000/docs. `/api/health` checks the web process; `/api/ready` checks MongoDB, authentication configuration and the model. A missing database never falls back to temporary storage.
+
+## Google login and administrators
+
+Create a Google OAuth **Web application** client. Add `http://localhost:5173` and your exact Vercel HTTPS origin under Authorized JavaScript origins. Google Identity Services sends an ID token; the API verifies its signature, issuer, audience and verified email. Password accounts are not silently linked to a Google identity.
+
+Register your administrator as a regular user, then run this operator command using your configured MongoDB credentials:
+
+```powershell
+python -m backend.admin owner@example.com
+```
+
+Log out and log in again. Admin registration is intentionally absent from the public API. The admin page is at `/admin`. Farmer and citizen accounts both have yield planning/history access and distinct stored roles; neither can access admin APIs.
+
+## Tests
+
+```powershell
+npm test -- --run
+npm run build
+python -m pytest backend/tests -q
+python backend/scripts/measure_memory.py
+```
+
+Optional live Atlas smoke test (creates and removes only its own uniquely named temporary account/prediction): `python -m backend.scripts.smoke_live`. For browser testing with an isolated temporary database and the actual model, start `python -m uvicorn backend.tests.browser_server:app --port 8000`, use the frontend at `http://127.0.0.1:5174`, and sign in as `farmer@example.com`, `citizen@example.com` or `admin@example.com` with `Browser-test-123`. This harness is test-only and must never be deployed. Start the normal `backend.main:app` entrypoint for real accounts.
+
+API tests override persistence with an explicit test-only Mongo fake. They cover authentication, Google token verification, role restrictions, private history, admin views, input validation, weather failures and real pretrained-model integration. Model tests compare predictions with the original pipeline. GitHub Actions repeats tests/builds for pushes and pull requests.
+
+Verified locally: 53 backend tests, 13 frontend component tests, production build, clean-install lockfile check and zero npm audit findings. Browser checks exercised real-model prediction, history after refresh, profile changes, profit calculation, live weather, administrator visibility, citizen history isolation and mobile navigation. A separate live Atlas smoke test passed with temporary records removed. Real Google account consent and deployed Render/Vercel behavior remain manual checks.
+
+## Model performance and memory
+
+The supplied artifact is a 200-tree scikit-learn Random Forest, 29,930,618 bytes. It supports **Rice and Wheat only**. Its exact input schema and options come from `GET /api/model`. Scikit-learn 1.6.1 is pinned to match the saved artifact. One process, one inference thread, serialized model calls and bounded password hashing keep memory use small.
+
+The diagnostic replay over 1,154 reconstructed source rows yielded R2 0.84187, MAE 0.20120 and RMSE 0.35224. **These are not verified held-out accuracy:** the training code and split were not supplied and rows may overlap training data. Yield units are inferred from source Production/Area and need confirmation. N/P/K source units are also undeclared. Details are in `backend/models/metadata.json` and `evaluation.json`. No confidence interval is claimed.
+
+Local Windows API RSS measured about 222 MB after 50 serial inference/password operations. This fits under 512 MB locally, but Render Linux peak memory and concurrent traffic require post-deployment observation. Do not increase worker count on a 512 MB instance. Reproduce the evaluation without fitting the model:
+
+```powershell
+python backend/scripts/evaluate_model.py --dataset ../dataset
+```
+
+## Deploy
+
+The app is prepared for a Render API and a Vercel frontend. Local `.env` files are not uploaded automatically.
+
+1. Push this source, including `backend/models/agrivision_yield_model.pkl`, to your Git repository. Generated `node_modules` and `dist` are ignored and removed from tracking; their local copies remain available.
+2. In Render create a Blueprint from this repo using `render.yaml`. It selects the free service, Python 3.13.2, one worker and limited concurrency. Fill `MONGODB_URI`, `GOOGLE_CLIENT_ID`, and the exact Vercel origin in `FRONTEND_URL` (comma-separated origins are supported). Render generates `JWT_SECRET`. MongoDB Atlas is external; configure its database user and network access for your service.
+3. In Vercel import this repository root, select Vite, and set `VITE_API_URL=https://YOUR-API.onrender.com/api` plus `VITE_GOOGLE_CLIENT_ID`. `vercel.json` preserves SPA deep links. Rebuild whenever a `VITE_` value changes.
+4. Add the deployed Vercel origin in the Google client's Authorized JavaScript origins. Verify `/api/ready`, then register, log in, predict and check history. Promote your admin with the operator command against the production database.
+5. Check Render memory during repeated predictions and concurrent login requests. Free service cold starts can take longer than normal requests; the UI handles loading/errors.
+
+Render Blueprint: https://dashboard.render.com/blueprint/new?repo=https://github.com/As262/AgriVision
+
+References: [Render free services](https://render.com/docs/free), [Render compute plans](https://render.com/docs/compute-plans), [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite), [Open-Meteo forecast API](https://open-meteo.com/en/docs).
+
+## Scope and remaining model requirements
+
+Implemented: password and Google sign-in integration, profiles, farmer/citizen/admin roles, yield inference, private history, platform administration, diagnostic model metrics, seven-day weather and transparent planning alerts, plus local revenue/cost estimates.
+
+No disease classifier was supplied. Disease recognition, severity, disease-specific treatment, learned fertilizer advice, explainability, AI chat and verified confidence intervals are not implemented. The broader overview's training workflow is not executed. Password reset/email delivery needs a mail provider and a separate verified reset flow. These capabilities must not be represented as functioning models in the UI.

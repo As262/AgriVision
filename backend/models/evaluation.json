@@ -1,0 +1,11 @@
+{
+  "status": "diagnostic_only",
+  "sample_count": 1154,
+  "r2": 0.8418700785747145,
+  "mae_t_ha": 0.20120245463463143,
+  "rmse_t_ha": 0.3522359809149554,
+  "method": "State/year/season/crop aggregate Production divided by Area, joined to supplied soil and weather CSVs.",
+  "caveat": "Training code, original split and target unit declaration were not supplied. These source rows may overlap training data. These are diagnostic replay metrics, not held-out accuracy or guaranteed future performance. Yield units inferred from Production/Area; verify source units before operational use.",
+  "process_rss_mb": 207.68,
+  "artifact_sha256": "81e3cdce47e3844f073528ac74f9c3791a3af4a55adc4350411be7761fd13b2c"
+}
