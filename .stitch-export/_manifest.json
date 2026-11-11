@@ -1,0 +1,44 @@
+{
+  "dashboard": {
+    "id": "78319cc274584e38be10a26d8da81fdf",
+    "title": "Dashboard \u00e2\u20ac\u201d AgriVision AI",
+    "file": ".stitch-export\\dashboard.html",
+    "width": "2560",
+    "height": "2830"
+  },
+  "yield-prediction": {
+    "id": "e3a87bae48154dadbbaf0fc74fafeaee",
+    "title": "Yield Prediction \u00e2\u20ac\u201d AgriVision AI",
+    "file": ".stitch-export\\yield-prediction.html",
+    "width": "2560",
+    "height": "2528"
+  },
+  "prediction-result": {
+    "id": "b872833690f34c3181cd0159b43ec645",
+    "title": "Prediction Result \u00e2\u20ac\u201d AgriVision AI",
+    "file": ".stitch-export\\prediction-result.html",
+    "width": "2560",
+    "height": "3468"
+  },
+  "recommendations": {
+    "id": "c81ca8a15173477daf6f07b4631fe775",
+    "title": "Recommendations \u00e2\u20ac\u201d AgriVision AI",
+    "file": ".stitch-export\\recommendations.html",
+    "width": "2560",
+    "height": "3574"
+  },
+  "insights": {
+    "id": "640eb09a444c4d1b9619e3606ee121e8",
+    "title": "Insights \u00e2\u20ac\u201d AgriVision AI",
+    "file": ".stitch-export\\insights.html",
+    "width": "2560",
+    "height": "3740"
+  },
+  "settings": {
+    "id": "772f1a22f23147baae2347da11ac2077",
+    "title": "Settings \u00e2\u20ac\u201d AgriVision AI",
+    "file": ".stitch-export\\settings.html",
+    "width": "2560",
+    "height": "5348"
+  }
+}

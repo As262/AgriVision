@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>AgriVision AI</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-fixed": "#002114", "secondary": "#006c48", "on-surface": "#161d17", "error": "#ba1a1a", "secondary-fixed-dim": "#75daa8", "surface-variant": "#dde5db", "outline": "#717973", "tertiary-fixed": "#ffdcc3", "surface-container-low": "#eef6ec", "error-container": "#ffdad6", "on-error-container": "#93000a", "tertiary-fixed-dim": "#ffb77d", "tertiary": "#3e1e00", "on-primary-container": "#86af99", "primary-fixed": "#c1ecd4", "primary": "#012d1d", "background": "#f4fcf2", "on-secondary": "#ffffff", "on-secondary-fixed-variant": "#005235", "inverse-surface": "#2b322c", "inverse-on-surface": "#ebf3e9", "on-tertiary-container": "#f48c24", "surface-container-highest": "#dde5db", "on-primary-fixed-variant": "#274e3d", "surface-bright": "#f4fcf2", "surface": "#f4fcf2", "outline-variant": "#c1c8c2", "on-tertiary-fixed": "#2f1500", "surface-dim": "#d4dcd3", "inverse-primary": "#a5d0b9", "surface-container": "#e8f0e6", "on-surface-variant": "#414844", "surface-container-high": "#e2eae1", "on-tertiary": "#ffffff", "on-secondary-container": "#00734d", "on-error": "#ffffff", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#a5d0b9", "on-secondary-fixed": "#002113", "secondary-fixed": "#92f7c3", "on-primary": "#ffffff", "surface-tint": "#3f6653", "on-tertiary-fixed-variant": "#6e3900", "on-background": "#161d17", "secondary-container": "#92f7c3", "primary-container": "#1b4332", "tertiary-container": "#5e3000" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2rem", "space-2xs": "0.25rem", "space-sm": "0.75rem", "gutter-lg": "2rem", "gutter-md": "1.5rem", "space-3xs": "0.125rem", "space-lg": "1.5rem", "space-md": "1rem", "space-2xl": "3rem", "space-xs": "0.5rem", "gutter-sm": "1rem", "space-3xl": "4rem" }, "fontFamily": { "body-lg": [ "Hanken Grotesk" ], "display-sm": [ "Manrope" ], "headline-sm": [ "Manrope" ], "headline-lg": [ "Manrope" ], "body-sm": [ "Hanken Grotesk" ], "body-md": [ "Hanken Grotesk" ], "metric-num": [ "Manrope" ], "display-lg": [ "Manrope" ], "label-md": [ "Hanken Grotesk" ] }, "fontSize": { "body-lg": [ "1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" } ], "display-sm": [ "2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "headline-sm": [ "1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-lg": [ "1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "body-sm": [ "0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" } ], "body-md": [ "0.9375rem", { "lineHeight": "1.5rem", "fontWeight": "400" } ], "metric-num": [ "2rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "display-lg": [ "3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "label-md": [ "0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.04em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between hidden md:flex"><div class="flex flex-col"><div class="p-space-lg flex flex-col gap-space-xs"><div class="flex items-center gap-space-sm"><img alt="AgriVision AI Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VppepUTAxAQgonoJ7XMxdrmqq7MKQX1O1gWOrNNGDE6AD6JlBfIVkExPK4fVgSH6qdpg6bu-OcXj3s-MZpOYfaLLetpua6gLKzvOrDyx66O8Y8rvutSj9U9g8-Q8D0Vo9b56RQVbiDW6w5ZqTaXL2UXp2AaATWCjO0YKueYvjsjDh11kSs4jI_QwSJ-tCRquzZ5qOoN6GlOCTnnduT2oaDwzCztXp1-CI5Az5se2zSyU2WN9RqbaTvFMzc"/><span class="font-headline-sm text-headline-sm text-primary">AgriVision AI</span></div><div><span class="inline-flex items-center px-space-xs py-space-3xs rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">ML Decision Support</span></div></div><nav class="flex flex-col gap-space-2xs px-space-sm" data-active-classes="bg-primary-container text-on-primary font-body-md font-semibold rounded-lg"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-secondary">potted_plant</span><span class="font-body-md text-body-md">Dashboard</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm transition-colors bg-primary-container text-on-primary font-body-md font-semibold rounded-lg" data-path="yield-prediction" href="#"><span class="material-symbols-outlined text-secondary">trending_up</span><span class="font-body-md text-body-md">Yield Prediction</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="recommendations" href="#"><span class="material-symbols-outlined text-secondary">lightbulb</span><span class="font-body-md text-body-md">Recommendations</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="insights" href="#"><span class="material-symbols-outlined text-secondary">bar_chart</span><span class="font-body-md text-body-md">Insights</span></a><div class="h-px bg-surface-container my-space-xs"></div><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-secondary">settings</span><span class="font-body-md text-body-md">Settings</span></a></nav></div><div class="p-space-md bg-surface-container-low m-space-sm rounded-lg flex items-center justify-between"><div class="flex items-center gap-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNzAiAp8FU4PwCxGWQtm4P_DX91bhVgh2SFavPKPRFU8E0chAGN-L1AeWRB6mLFhf6Q7MufRB_YRg0OalYkRXQNTQbxYPWoB5Mcv-EsLicSiZEqjpe2DlXErHLCTEmu7Dk72zLhhZ4JQdOjjwPULL6XseNQV3dklNc6dVhYZ-eWFEe7QSWONyP4tvFxdWi1twV9gQCrftH-Lfjwi8fF42X-7ZzHKUsrgCKLdPt_WJ68F4Q1xaovcFAuA"/><div class="flex flex-col"><span class="font-body-sm text-body-sm font-semibold text-on-surface leading-tight">Dr. Sarah Chen</span><span class="font-label-md text-label-md text-on-surface-variant truncate max-w-[120px]">Senior Agronomist / ML Lead</span></div></div><button class="p-space-2xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-full transition-colors"><span class="material-symbols-outlined text-sm">notifications</span></button></div></aside><div class="md:pl-[260px] flex flex-col min-h-screen"><header class="fixed top-0 left-0 md:left-[260px] right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-md lg:px-space-xl"><div class="flex items-center gap-space-sm"><button class="md:hidden p-space-2xs text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined">menu</span></button><div class="hidden sm:flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">Platform</span><span class="material-symbols-outlined text-xs">chevron_right</span><span class="text-on-surface font-semibold">Agronomic Intelligence</span></div></div><div class="flex items-center gap-space-sm"><div class="hidden lg:flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-surface-container font-label-md text-label-md text-on-surface-variant"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span>Trained on 1997–2018 Data (Test: 2019)</span></div><div class="hidden sm:flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md font-semibold"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span>Model Status: Active (R² 0.85)</span></div><div class="relative"><button class="p-space-xs rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined">notifications</span></button><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-surface-container-lowest"></span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover md:hidden" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNzAiAp8FU4PwCxGWQtm4P_DX91bhVgh2SFavPKPRFU8E0chAGN-L1AeWRB6mLFhf6Q7MufRB_YRg0OalYkRXQNTQbxYPWoB5Mcv-EsLicSiZEqjpe2DlXErHLCTEmu7Dk72zLhhZ4JQdOjjwPULL6XseNQV3dklNc6dVhYZ-eWFEe7QSWONyP4tvFxdWi1twV9gQCrftH-Lfjwi8fF42X-7ZzHKUsrgCKLdPt_WJ68F4Q1xaovcFAuA"/></div></header><main class="relative w-full pt-16 bg-surface min-h-[calc(100vh-4rem)] px-gutter-sm md:px-gutter-md lg:px-gutter-lg py-space-lg"><div class="flex flex-col w-full pb-space-3xl">
+<!-- Dynamic Notification / Toast Layer -->
+<div class="fixed top-20 right-6 z-50 transform transition-all duration-300 translate-y-[-20px] opacity-0 pointer-events-none flex items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-primary text-on-primary shadow-xl" id="toastNotification">
+<span class="material-symbols-outlined text-secondary-fixed text-lg">check_circle</span>
+<span class="font-body-sm text-body-sm font-medium" id="toastMsg">Sample telemetry preset applied successfully.</span>
+</div>
+<!-- Page Header Area -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md mb-space-xl">
+<div class="flex flex-col gap-space-2xs max-w-2xl">
+<div class="flex items-center gap-space-xs mb-space-3xs">
+<span class="inline-flex items-center gap-space-3xs px-space-xs py-space-3xs rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+          Random Forest Regression • 11 Input Features
+        </span>
+<span class="inline-flex items-center px-space-xs py-space-3xs rounded-full bg-surface-container font-label-md text-label-md text-on-surface-variant">
+          Model ID: RFR-v4.2-IND
+        </span>
+</div>
+<h1 class="font-display-sm text-display-sm text-primary tracking-tight">Predict Crop Yield</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Enter crop, soil and weather information to estimate expected yield with high-dimensional statistical confidence intervals.
+      </p>
+</div>
+<!-- Quick Preset CTA Top Right -->
+<div class="flex items-center gap-space-xs shrink-0">
+<button class="group flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-body-sm text-body-sm transition-all shadow-sm" id="quickSampleBtnTop" type="button">
+<span class="material-symbols-outlined text-secondary group-hover:rotate-12 transition-transform text-sm">auto_fix_high</span>
+<span>Fill Sample Data <span class="text-on-surface-variant font-medium">(Rice / Kharif)</span></span>
+</button>
+<button class="p-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors" id="docToggleBtn" title="View Feature Weights &amp; Correlation Documentation" type="button">
+<span class="material-symbols-outlined text-sm">help_outline</span>
+</button>
+</div>
+</div>
+<!-- Main Grid Layout: Form (8-Col) + Context Panel (4-Col) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Core Form Column (8-Col) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<form class="flex flex-col gap-space-lg" id="yieldForm" onsubmit="event.preventDefault(); triggerPrediction();">
+<!-- SECTION 1: Crop & Location -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm transition-all">
+<div class="flex items-center justify-between pb-space-sm mb-space-md bg-surface-container-low -mx-space-lg -mt-space-lg px-space-lg pt-space-md rounded-t-xl">
+<div class="flex items-center gap-space-sm">
+<span class="w-7 h-7 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-metric-num text-sm">01</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Crop &amp; Geographic Demographics</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Macro spatial indicators and planting timeline</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary">explore</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Crop Select -->
+<div class="flex flex-col gap-space-2xs">
+<label class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="cropSelect">
+<span>Crop Specimen <span class="text-error">*</span></span>
+</label>
+<div class="relative">
+<select class="w-full h-11 pl-space-sm pr-space-lg rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container appearance-none transition-colors" id="cropSelect" required="">
+<option selected="" value="Rice">Rice (Oryza sativa)</option>
+<option value="Wheat">Wheat (Triticum aestivum)</option>
+</select>
+<span class="material-symbols-outlined absolute right-space-xs top-3 text-on-surface-variant pointer-events-none text-base">expand_more</span>
+</div>
+<div class="flex items-center gap-space-3xs mt-space-3xs text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs">eco</span>
+<span id="cropStatusLabel">C3 Photosynthetic Profile</span>
+</div>
+</div>
+<!-- State Select -->
+<div class="flex flex-col gap-space-2xs">
+<label class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="stateSelect">
+<span>State / Region <span class="text-error">*</span></span>
+</label>
+<div class="relative">
+<select class="w-full h-11 pl-space-sm pr-space-lg rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container appearance-none transition-colors" id="stateSelect" required="">
+<option selected="" value="Maharashtra">Maharashtra</option>
+<option value="Punjab">Punjab</option>
+<option value="Uttar Pradesh">Uttar Pradesh</option>
+<option value="Haryana">Haryana</option>
+<option value="Karnataka">Karnataka</option>
+<option value="Madhya Pradesh">Madhya Pradesh</option>
+<option value="Tamil Nadu">Tamil Nadu</option>
+<option value="Andhra Pradesh">Andhra Pradesh</option>
+<option value="West Bengal">West Bengal</option>
+<option value="Gujarat">Gujarat</option>
+<option value="Rajasthan">Rajasthan</option>
+</select>
+<span class="material-symbols-outlined absolute right-space-xs top-3 text-on-surface-variant pointer-events-none text-base">expand_more</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-label-md mt-space-3xs">Zone: Central Plateau &amp; Hills</span>
+</div>
+<!-- Season Select -->
+<div class="flex flex-col gap-space-2xs">
+<label class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="seasonSelect">
+<span>Cultivation Cycle <span class="text-error">*</span></span>
+</label>
+<div class="relative">
+<select class="w-full h-11 pl-space-sm pr-space-lg rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container appearance-none transition-colors" id="seasonSelect" required="">
+<option selected="" value="Kharif">Kharif (Monsoon)</option>
+<option value="Rabi">Rabi (Winter/Spring)</option>
+<option value="Summer">Summer (Zaid)</option>
+<option value="Autumn">Autumn</option>
+<option value="Winter">Winter</option>
+<option value="Whole Year">Whole Year</option>
+</select>
+<span class="material-symbols-outlined absolute right-space-xs top-3 text-on-surface-variant pointer-events-none text-base">expand_more</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-label-md mt-space-3xs">Sowing: Jun–Jul • Harvest: Oct–Nov</span>
+</div>
+<!-- Target Crop Year -->
+<div class="flex flex-col gap-space-2xs">
+<label class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="yearInput">
+<span>Crop Year <span class="text-error">*</span></span>
+<span class="material-symbols-outlined text-xs cursor-help text-on-surface-variant" title="Target agricultural crop year for weather normalization index">info</span>
+</label>
+<div class="relative">
+<input class="w-full h-11 px-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-colors" id="yearInput" max="2030" min="1997" placeholder="e.g. 2024" required="" type="number" value="2024"/>
+<span class="absolute right-space-sm top-3 font-label-md text-label-md text-on-surface-variant pointer-events-none">AD</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-label-md mt-space-3xs">Baseline reference: 2019 test split</span>
+</div>
+</div>
+</div>
+<!-- SECTION 2: Soil Conditions -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm transition-all">
+<div class="flex items-center justify-between pb-space-sm mb-space-md bg-surface-container-low -mx-space-lg -mt-space-lg px-space-lg pt-space-md rounded-t-xl">
+<div class="flex items-center gap-space-sm">
+<span class="w-7 h-7 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-metric-num text-sm">02</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Pedological &amp; Soil Chemistry</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">State-level soil characteristics from agricultural laboratory datasets</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary">science</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Nitrogen -->
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="nitrogenInput">Nitrogen (N) <span class="text-error">*</span></label>
+<span class="material-symbols-outlined text-xs cursor-help text-on-surface-variant" title="Available nitrogen content in soil determined via alkaline permanganate method">help_outline</span>
+</div>
+<div class="relative">
+<input class="w-full h-11 pl-space-sm pr-16 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-colors" id="nitrogenInput" max="600" min="0" placeholder="e.g. 140" required="" step="1" type="number" value="140"/>
+<span class="absolute right-2 top-2 px-space-xs py-space-3xs rounded bg-surface text-on-surface-variant font-label-md text-label-md uppercase pointer-events-none">kg/ha</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden mt-space-3xs">
+<div class="bg-secondary h-full transition-all duration-300" id="nProgress" style="width: 45%;"></div>
+</div>
+</div>
+<!-- Phosphorus -->
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="phosphorusInput">Phosphorus (P) <span class="text-error">*</span></label>
+<span class="material-symbols-outlined text-xs cursor-help text-on-surface-variant" title="Available P2O5 estimated using Olsen's extracting reagent">help_outline</span>
+</div>
+<div class="relative">
+<input class="w-full h-11 pl-space-sm pr-16 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-colors" id="phosphorusInput" max="250" min="0" placeholder="e.g. 45" required="" step="1" type="number" value="45"/>
+<span class="absolute right-2 top-2 px-space-xs py-space-3xs rounded bg-surface text-on-surface-variant font-label-md text-label-md uppercase pointer-events-none">kg/ha</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden mt-space-3xs">
+<div class="bg-secondary h-full transition-all duration-300" id="pProgress" style="width: 32%;"></div>
+</div>
+</div>
+<!-- Potassium -->
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="potassiumInput">Potassium (K) <span class="text-error">*</span></label>
+<span class="material-symbols-outlined text-xs cursor-help text-on-surface-variant" title="Exchangeable potassium quantified through neutral 1N ammonium acetate">help_outline</span>
+</div>
+<div class="relative">
+<input class="w-full h-11 pl-space-sm pr-16 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-colors" id="potassiumInput" max="500" min="0" placeholder="e.g. 50" required="" step="1" type="number" value="50"/>
+<span class="absolute right-2 top-2 px-space-xs py-space-3xs rounded bg-surface text-on-surface-variant font-label-md text-label-md uppercase pointer-events-none">kg/ha</span>
+</div>
+<div class="w-full bg-surface-container h-1 rounded-full overflow-hidden mt-space-3xs">
+<div class="bg-secondary h-full transition-all duration-300" id="kProgress" style="width: 28%;"></div>
+</div>
+</div>
+<!-- Soil pH -->
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="phInput">Soil pH <span class="text-error">*</span></label>
+<span class="material-symbols-outlined text-xs cursor-help text-on-surface-variant" title="Soil reaction in 1:2.5 soil-water suspension">help_outline</span>
+</div>
+<div class="relative">
+<input class="w-full h-11 pl-space-sm pr-14 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-colors" id="phInput" max="11.0" min="3.0" placeholder="e.g. 6.5" required="" step="0.1" type="number" value="6.5"/>
+<span class="absolute right-2 top-2 px-space-xs py-space-3xs rounded bg-surface text-on-surface-variant font-label-md text-label-md uppercase pointer-events-none">pH</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-label-md mt-space-3xs">Optimal neutral: 6.0–7.5</span>
+</div>
+</div>
+</div>
+<!-- SECTION 3: Weather Conditions -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm transition-all">
+<div class="flex items-center justify-between pb-space-sm mb-space-md bg-surface-container-low -mx-space-lg -mt-space-lg px-space-lg pt-space-md rounded-t-xl">
+<div class="flex items-center gap-space-sm">
+<span class="w-7 h-7 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-metric-num text-sm">03</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Meteorological &amp; Climate Regimes</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Annual aggregated regional meteorological telemetry indicators</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary">cloud_sync</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<!-- Avg Temperature -->
+<div class="flex flex-col gap-space-2xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="tempInput">Average Temperature <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full h-11 pl-space-sm pr-14 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-colors" id="tempInput" max="55" min="5" placeholder="e.g. 27.5" required="" step="0.1" type="number" value="27.5"/>
+<span class="absolute right-2 top-2 px-space-xs py-space-3xs rounded bg-surface text-on-surface-variant font-label-md text-label-md uppercase pointer-events-none">°C</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-label-md mt-space-3xs">Mean growing seasonal range</span>
+</div>
+<!-- Rainfall -->
+<div class="flex flex-col gap-space-2xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="rainInput">Total Rainfall <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full h-11 pl-space-sm pr-14 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-colors" id="rainInput" max="6000" min="0" placeholder="e.g. 1150" required="" step="1" type="number" value="1150"/>
+<span class="absolute right-2 top-2 px-space-xs py-space-3xs rounded bg-surface text-on-surface-variant font-label-md text-label-md uppercase pointer-events-none">mm</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-label-md mt-space-3xs">Accumulated precipitation</span>
+</div>
+<!-- Avg Humidity -->
+<div class="flex flex-col gap-space-2xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" for="humidityInput">Average Humidity <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full h-11 pl-space-sm pr-14 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-colors" id="humidityInput" max="100" min="10" placeholder="e.g. 78" required="" step="1" type="number" value="78"/>
+<span class="absolute right-2 top-2 px-space-xs py-space-3xs rounded bg-surface text-on-surface-variant font-label-md text-label-md uppercase pointer-events-none">%</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-label-md mt-space-3xs">Mean relative atmospheric vapor</span>
+</div>
+</div>
+</div>
+<!-- Sticky / Grounded Action Bar -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-md p-space-md rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-secondary text-sm">verified_user</span>
+<span>All 11 agronomic features validated</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-body-md text-body-md transition-colors" id="resetFormBtn" type="button">
+              Reset Form
+            </button>
+<button class="hidden sm:inline-flex px-space-md py-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-body-md text-body-md transition-colors" id="fillSampleActionBtn" type="button">
+              Fill Sample (Rice)
+            </button>
+<button class="flex-1 sm:flex-initial flex items-center justify-center gap-space-xs px-space-xl py-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-body-md text-body-md font-semibold transition-all shadow-md" id="submitPredictBtn" type="submit">
+<span class="material-symbols-outlined text-secondary-fixed text-lg">bolt</span>
+<span>Predict Yield</span>
+</button>
+</div>
+</div>
+<!-- Inline Developer / API Contract Spec -->
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm">terminal</span>
+<span class="font-semibold text-primary">POST /predict payload:</span>
+<code class="px-space-2xs py-space-3xs rounded bg-surface font-mono text-[11px] text-on-surface truncate max-w-xs sm:max-w-md lg:max-w-xl">
+              { crop, state, season, year, N, P, K, pH, avg_temp_c, total_rainfall_mm, avg_humidity_percent }
+            </code>
+</div>
+<span class="font-label-md text-label-md text-secondary font-semibold shrink-0">Latency: ~28ms</span>
+</div>
+</form>
+</div>
+<!-- Live Telemetry & Result Panel (4-Col) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Prediction State Container -->
+<div class="relative bg-surface-container-lowest rounded-xl p-space-lg shadow-sm overflow-hidden min-h-[380px] flex flex-col justify-between" id="resultCard">
+<!-- Idle State (Initial) -->
+<div class="flex flex-col items-center justify-center text-center my-auto py-space-xl" id="idleState">
+<div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center text-secondary mb-space-md">
+<span class="material-symbols-outlined text-3xl">psychology</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-space-2xs">Model Standby</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mb-space-md">
+            Execute the prediction engine to synthesize multi-variable soil analysis and weather vectors.
+          </p>
+<button class="inline-flex items-center gap-space-2xs text-secondary hover:text-on-secondary-fixed-variant font-label-md text-label-md font-semibold transition-colors" onclick="triggerPrediction()" type="button">
+<span>Run quick simulation</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+<!-- Computing / Loading State (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center text-center my-auto py-space-xl" id="loadingState">
+<div class="relative w-20 h-20 mb-space-md flex items-center justify-center">
+<!-- Animated circular telemetry ring -->
+<svg class="animate-spin w-full h-full text-secondary-container" viewbox="0 0 100 100">
+<circle class="opacity-25" cx="50" cy="50" fill="none" r="42" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="50" cy="50" fill="none" r="42" stroke="currentColor" stroke-dasharray="260" stroke-dashoffset="180" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="material-symbols-outlined absolute text-secondary text-2xl animate-pulse">grain</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-space-3xs">Analyzing Agricultural Matrix...</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Processing 100 Decision Trees via RFR engine</p>
+<div class="mt-space-md flex items-center gap-space-2xs px-space-sm py-space-3xs rounded-full bg-surface-container font-label-md text-label-md text-primary">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+<span>Evaluating feature nodes: 2,450 branches</span>
+</div>
+</div>
+<!-- Computed Result View (Hidden initially) -->
+<div class="hidden flex-col gap-space-md" id="computedState">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-space-3xs px-space-xs py-space-3xs rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              Estimation Ready
+            </span>
+<span class="font-label-md text-label-md text-on-surface-variant">Confidence: 94.2%</span>
+</div>
+<div class="bg-primary text-on-primary rounded-xl p-space-md relative overflow-hidden">
+<div class="relative z-10">
+<span class="font-label-md text-label-md text-on-primary-container uppercase tracking-wider">Predicted Crop Yield</span>
+<div class="flex items-baseline gap-space-2xs mt-space-2xs">
+<span class="font-display-lg text-display-lg font-bold tracking-tight" id="predictedYieldVal">3.84</span>
+<span class="font-headline-sm text-headline-sm text-secondary-fixed">Tonnes / Hectare</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-primary-container mt-space-2xs">
+                Expected range: <strong class="text-on-primary">3.62 – 4.08 t/ha</strong> (95% CI)
+              </p>
+</div>
+<!-- Decorative leaf/tree watermark -->
+<span class="material-symbols-outlined absolute -right-4 -bottom-6 text-8xl text-surface-tint opacity-20 pointer-events-none select-none">energy_savings_leaf</span>
+</div>
+<!-- Comparative Benchmarks -->
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>State Benchmark (Maharashtra Rice)</span>
+<span class="font-semibold text-on-surface">3.10 t/ha</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Model Differential</span>
+<span class="font-semibold text-secondary flex items-center gap-space-3xs">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                +23.8% above avg
+              </span>
+</div>
+</div>
+<!-- Feature Influence Mini Breakdown -->
+<div class="pt-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider block mb-space-xs">Primary Yield Influencers</span>
+<div class="space-y-space-2xs font-body-sm text-body-sm">
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface">Rainfall &amp; Moisture (42%)</span>
+<span class="text-secondary font-semibold">Favorable</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 84%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface">Soil Nitrogen Ratio (28%)</span>
+<span class="text-secondary font-semibold">Optimal</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 72%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface">Growing Season Temp (18%)</span>
+<span class="text-tertiary-container font-semibold">Mild Stress (+1.2°C)</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 58%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Re-simulate CTA -->
+<div class="pt-space-xs flex gap-space-xs">
+<button class="w-full py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-body-sm text-body-sm font-medium transition-colors text-center" onclick="triggerPrediction()" type="button">
+              Recompute with current inputs
+            </button>
+</div>
+</div>
+<!-- Footer Card Note -->
+<div class="pt-space-md mt-space-md border-t-0 bg-surface-container-low -mx-space-lg -mb-space-lg p-space-md flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<div class="flex items-center gap-space-3xs">
+<span class="material-symbols-outlined text-xs">database</span>
+<span>Historical baseline: 1997–2018</span>
+</div>
+<span>Validation R²: 0.854</span>
+</div>
+</div>
+<!-- Field Context Imagery & GIS Metadata -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="relative h-36 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Expansive lush green agricultural rice paddy field in Maharashtra India during golden hour monsoon sunset with subtle drone telemetry overlay grid, crisp detail, realistic farm landscape photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOLph4a98lpB4uwZqSnv41FSehM5zNmfpaZU7XtLW4NJ7NQUUKSlARFrZfnIBrULNOqwfqN1VjFb9C1rEIXKCS-4C8awNCwe7AfTEuMaXgtLw3HMZChCNSLHG-_U2v7pnJA3OekKddCSLXMLkS64fcKobHzD_mZaY7ATMormEic66KeFPvt3LEacINFbs_ZAz9JlMQJBIZ7aHZdBv5X1CnlKAw8K1NnpGyymlXSBdjhtd5Ju6aEGUIzg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent flex items-end p-space-sm">
+<div class="flex items-center justify-between w-full text-on-primary">
+<span class="font-headline-sm text-sm font-semibold flex items-center gap-space-3xs">
+<span class="material-symbols-outlined text-secondary-fixed text-sm">satellite_alt</span>
+                Sentinel-2 Crop Mask
+              </span>
+<span class="px-space-xs py-space-3xs rounded bg-surface-container-lowest/20 backdrop-blur-md font-label-md text-label-md">
+                10m Resolution
+              </span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md px-space-2xs">
+<span>NDVI Index: <strong class="text-primary">0.74 (Healthy)</strong></span>
+<span>Soil Type: <strong class="text-primary">Vertisols (Black)</strong></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Client-Side Form Behavior Script -->
+<script>
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const msg = document.getElementById('toastMsg');
+      if (toast && msg) {
+        msg.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-[-20px]', 'pointer-events-none');
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-[-20px]', 'pointer-events-none');
+        }, 3000);
+      }
+    }
+
+    function applyPreset(cropName, stateName, seasonName, year, n, p, k, ph, temp, rain, humidity) {
+      document.getElementById('cropSelect').value = cropName;
+      document.getElementById('stateSelect').value = stateName;
+      document.getElementById('seasonSelect').value = seasonName;
+      document.getElementById('yearInput').value = year;
+      document.getElementById('nitrogenInput').value = n;
+      document.getElementById('phosphorusInput').value = p;
+      document.getElementById('potassiumInput').value = k;
+      document.getElementById('phInput').value = ph;
+      document.getElementById('tempInput').value = temp;
+      document.getElementById('rainInput').value = rain;
+      document.getElementById('humidityInput').value = humidity;
+
+      // Update indicators
+      document.getElementById('cropStatusLabel').textContent = cropName === 'Rice' ? 'C3 Photosynthetic Profile' : 'C3 Cereal Grass Profile';
+      document.getElementById('nProgress').style.width = Math.min(100, (n / 300) * 100) + '%';
+      document.getElementById('pProgress').style.width = Math.min(100, (p / 150) * 100) + '%';
+      document.getElementById('kProgress').style.width = Math.min(100, (k / 200) * 100) + '%';
+
+      showToast(`Sample preset loaded: ${cropName} (${seasonName}) in ${stateName}`);
+    }
+
+    // Attach sample buttons
+    document.getElementById('quickSampleBtnTop')?.addEventListener('click', () => {
+      applyPreset('Rice', 'Maharashtra', 'Kharif', 2024, 140, 45, 50, 6.5, 27.5, 1150, 78);
+    });
+
+    document.getElementById('fillSampleActionBtn')?.addEventListener('click', () => {
+      applyPreset('Rice', 'Maharashtra', 'Kharif', 2024, 140, 45, 50, 6.5, 27.5, 1150, 78);
+    });
+
+    // Reset Form button
+    document.getElementById('resetFormBtn')?.addEventListener('click', () => {
+      document.getElementById('yieldForm').reset();
+      showToast('Form inputs cleared to baseline');
+    });
+
+    // Crop selection change dynamic feedback
+    document.getElementById('cropSelect')?.addEventListener('change', (e) => {
+      const val = e.target.value;
+      const lbl = document.getElementById('cropStatusLabel');
+      if (lbl) {
+        lbl.textContent = val === 'Rice' ? 'C3 Photosynthetic Profile' : 'C3 Cereal Grass Profile';
+      }
+      if (val === 'Wheat') {
+        document.getElementById('seasonSelect').value = 'Rabi';
+      } else {
+        document.getElementById('seasonSelect').value = 'Kharif';
+      }
+    });
+
+    // Progress bar listeners
+    document.getElementById('nitrogenInput')?.addEventListener('input', (e) => {
+      document.getElementById('nProgress').style.width = Math.min(100, (e.target.value / 300) * 100) + '%';
+    });
+    document.getElementById('phosphorusInput')?.addEventListener('input', (e) => {
+      document.getElementById('pProgress').style.width = Math.min(100, (e.target.value / 150) * 100) + '%';
+    });
+    document.getElementById('potassiumInput')?.addEventListener('input', (e) => {
+      document.getElementById('kProgress').style.width = Math.min(100, (e.target.value / 200) * 100) + '%';
+    });
+
+    // Simulation trigger
+    window.triggerPrediction = function() {
+      const idle = document.getElementById('idleState');
+      const loading = document.getElementById('loadingState');
+      const computed = document.getElementById('computedState');
+      const submitBtn = document.getElementById('submitPredictBtn');
+
+      if (!idle || !loading || !computed) return;
+
+      // Disable button & switch to loading
+      if (submitBtn) submitBtn.disabled = true;
+      idle.classList.add('hidden');
+      computed.classList.add('hidden');
+      loading.classList.remove('hidden');
+      loading.classList.add('flex');
+
+      // Emulate inference runtime
+      setTimeout(() => {
+        const crop = document.getElementById('cropSelect').value;
+        const n = parseFloat(document.getElementById('nitrogenInput').value) || 120;
+        const rain = parseFloat(document.getElementById('rainInput').value) || 1000;
+        
+        // Dynamic formula approximation for realistic visual variance
+        let baseYield = crop === 'Rice' ? 3.4 : 4.1;
+        let delta = (n - 100) * 0.003 + (rain - 900) * 0.0006;
+        let estimated = Math.max(1.8, Math.min(6.5, baseYield + delta)).toFixed(2);
+
+        document.getElementById('predictedYieldVal').textContent = estimated;
+
+        loading.classList.add('hidden');
+        loading.classList.remove('flex');
+        computed.classList.remove('hidden');
+        computed.classList.add('flex');
+        if (submitBtn) submitBtn.disabled = false;
+
+        showToast(`Inference concluded: ${estimated} t/ha estimated`);
+      }, 950);
+    };
+  </script>
+</div></main></div></body></html>

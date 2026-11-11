@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>AgriVision AI</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-fixed": "#002114", "secondary": "#006c48", "on-surface": "#161d17", "error": "#ba1a1a", "secondary-fixed-dim": "#75daa8", "surface-variant": "#dde5db", "outline": "#717973", "tertiary-fixed": "#ffdcc3", "surface-container-low": "#eef6ec", "error-container": "#ffdad6", "on-error-container": "#93000a", "tertiary-fixed-dim": "#ffb77d", "tertiary": "#3e1e00", "on-primary-container": "#86af99", "primary-fixed": "#c1ecd4", "primary": "#012d1d", "background": "#f4fcf2", "on-secondary": "#ffffff", "on-secondary-fixed-variant": "#005235", "inverse-surface": "#2b322c", "inverse-on-surface": "#ebf3e9", "on-tertiary-container": "#f48c24", "surface-container-highest": "#dde5db", "on-primary-fixed-variant": "#274e3d", "surface-bright": "#f4fcf2", "surface": "#f4fcf2", "outline-variant": "#c1c8c2", "on-tertiary-fixed": "#2f1500", "surface-dim": "#d4dcd3", "inverse-primary": "#a5d0b9", "surface-container": "#e8f0e6", "on-surface-variant": "#414844", "surface-container-high": "#e2eae1", "on-tertiary": "#ffffff", "on-secondary-container": "#00734d", "on-error": "#ffffff", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#a5d0b9", "on-secondary-fixed": "#002113", "secondary-fixed": "#92f7c3", "on-primary": "#ffffff", "surface-tint": "#3f6653", "on-tertiary-fixed-variant": "#6e3900", "on-background": "#161d17", "secondary-container": "#92f7c3", "primary-container": "#1b4332", "tertiary-container": "#5e3000" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2rem", "space-2xs": "0.25rem", "space-sm": "0.75rem", "gutter-lg": "2rem", "gutter-md": "1.5rem", "space-3xs": "0.125rem", "space-lg": "1.5rem", "space-md": "1rem", "space-2xl": "3rem", "space-xs": "0.5rem", "gutter-sm": "1rem", "space-3xl": "4rem" }, "fontFamily": { "body-lg": [ "Hanken Grotesk" ], "display-sm": [ "Manrope" ], "headline-sm": [ "Manrope" ], "headline-lg": [ "Manrope" ], "body-sm": [ "Hanken Grotesk" ], "body-md": [ "Hanken Grotesk" ], "metric-num": [ "Manrope" ], "display-lg": [ "Manrope" ], "label-md": [ "Hanken Grotesk" ] }, "fontSize": { "body-lg": [ "1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" } ], "display-sm": [ "2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "headline-sm": [ "1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-lg": [ "1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "body-sm": [ "0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" } ], "body-md": [ "0.9375rem", { "lineHeight": "1.5rem", "fontWeight": "400" } ], "metric-num": [ "2rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "display-lg": [ "3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "label-md": [ "0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.04em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between hidden md:flex"><div class="flex flex-col"><div class="p-space-lg flex flex-col gap-space-xs"><div class="flex items-center gap-space-sm"><img alt="AgriVision AI Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VppepUTAxAQgonoJ7XMxdrmqq7MKQX1O1gWOrNNGDE6AD6JlBfIVkExPK4fVgSH6qdpg6bu-OcXj3s-MZpOYfaLLetpua6gLKzvOrDyx66O8Y8rvutSj9U9g8-Q8D0Vo9b56RQVbiDW6w5ZqTaXL2UXp2AaATWCjO0YKueYvjsjDh11kSs4jI_QwSJ-tCRquzZ5qOoN6GlOCTnnduT2oaDwzCztXp1-CI5Az5se2zSyU2WN9RqbaTvFMzc"/><span class="font-headline-sm text-headline-sm text-primary">AgriVision AI</span></div><div><span class="inline-flex items-center px-space-xs py-space-3xs rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">ML Decision Support</span></div></div><nav class="flex flex-col gap-space-2xs px-space-sm" data-active-classes="bg-primary-container text-on-primary font-body-md font-semibold rounded-lg"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-secondary">potted_plant</span><span class="font-body-md text-body-md">Dashboard</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="yield-prediction" href="#"><span class="material-symbols-outlined text-secondary">trending_up</span><span class="font-body-md text-body-md">Yield Prediction</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="recommendations" href="#"><span class="material-symbols-outlined text-secondary">lightbulb</span><span class="font-body-md text-body-md">Recommendations</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="insights" href="#"><span class="material-symbols-outlined text-secondary">bar_chart</span><span class="font-body-md text-body-md">Insights</span></a><div class="h-px bg-surface-container my-space-xs"></div><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm transition-colors bg-primary-container text-on-primary font-body-md font-semibold rounded-lg" data-path="settings" href="#"><span class="material-symbols-outlined text-secondary">settings</span><span class="font-body-md text-body-md">Settings</span></a></nav></div><div class="p-space-md bg-surface-container-low m-space-sm rounded-lg flex items-center justify-between"><div class="flex items-center gap-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNzAiAp8FU4PwCxGWQtm4P_DX91bhVgh2SFavPKPRFU8E0chAGN-L1AeWRB6mLFhf6Q7MufRB_YRg0OalYkRXQNTQbxYPWoB5Mcv-EsLicSiZEqjpe2DlXErHLCTEmu7Dk72zLhhZ4JQdOjjwPULL6XseNQV3dklNc6dVhYZ-eWFEe7QSWONyP4tvFxdWi1twV9gQCrftH-Lfjwi8fF42X-7ZzHKUsrgCKLdPt_WJ68F4Q1xaovcFAuA"/><div class="flex flex-col"><span class="font-body-sm text-body-sm font-semibold text-on-surface leading-tight">Dr. Sarah Chen</span><span class="font-label-md text-label-md text-on-surface-variant truncate max-w-[120px]">Senior Agronomist / ML Lead</span></div></div><button class="p-space-2xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-full transition-colors"><span class="material-symbols-outlined text-sm">notifications</span></button></div></aside><div class="md:pl-[260px] flex flex-col min-h-screen"><header class="fixed top-0 left-0 md:left-[260px] right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-md lg:px-space-xl"><div class="flex items-center gap-space-sm"><button class="md:hidden p-space-2xs text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined">menu</span></button><div class="hidden sm:flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">Platform</span><span class="material-symbols-outlined text-xs">chevron_right</span><span class="text-on-surface font-semibold">Agronomic Intelligence</span></div></div><div class="flex items-center gap-space-sm"><div class="hidden lg:flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-surface-container font-label-md text-label-md text-on-surface-variant"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span>Trained on 1997–2018 Data (Test: 2019)</span></div><div class="hidden sm:flex items-center gap-space-xs px-space-sm py-space-2xs rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md font-semibold"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span>Model Status: Active (R² 0.85)</span></div><div class="relative"><button class="p-space-xs rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined">notifications</span></button><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-surface-container-lowest"></span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover md:hidden" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNzAiAp8FU4PwCxGWQtm4P_DX91bhVgh2SFavPKPRFU8E0chAGN-L1AeWRB6mLFhf6Q7MufRB_YRg0OalYkRXQNTQbxYPWoB5Mcv-EsLicSiZEqjpe2DlXErHLCTEmu7Dk72zLhhZ4JQdOjjwPULL6XseNQV3dklNc6dVhYZ-eWFEe7QSWONyP4tvFxdWi1twV9gQCrftH-Lfjwi8fF42X-7ZzHKUsrgCKLdPt_WJ68F4Q1xaovcFAuA"/></div></header><main class="relative w-full pt-16 bg-surface min-h-[calc(100vh-4rem)] px-gutter-sm md:px-gutter-md lg:px-gutter-lg py-space-lg"><div class="flex flex-col w-full max-w-7xl mx-auto pb-space-3xl">
+<!-- Header with telemetry meta tags -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-2xl">
+<div>
+<div class="flex items-center gap-space-xs text-secondary mb-space-2xs">
+<span class="material-symbols-outlined text-sm">tune</span>
+<span class="font-label-md text-label-md uppercase tracking-wider font-semibold">System Configuration</span>
+</div>
+<h1 class="font-display-sm text-display-sm text-primary tracking-tight">Settings</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mt-space-2xs">
+        Manage application preferences, measurement units, and diagnostic defaults.
+      </p>
+</div>
+<!-- Live Sync Pill & Quick Preset Info -->
+<div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-xl shadow-sm self-start md:self-auto">
+<div class="flex flex-col items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Active Model Instance</span>
+<span class="font-body-sm text-body-sm font-semibold text-primary">RF-Prod-v1.4</span>
+</div>
+<div class="h-6 w-px bg-surface-variant mx-space-2xs"></div>
+<div class="flex items-center gap-space-2xs text-secondary font-label-md text-label-md font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+        Synced (UTC+05:30)
+      </div>
+</div>
+</div>
+<!-- Main Settings Asymmetric Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Left Navigation Rail / Section Jump -->
+<div class="lg:col-span-3 flex flex-col gap-space-xs sticky top-20">
+<nav class="bg-surface-container-lowest p-space-xs rounded-xl shadow-sm flex flex-row lg:flex-col overflow-x-auto gap-space-2xs">
+<button class="settings-nav-btn flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-left font-body-md text-body-md font-semibold bg-primary text-on-primary shadow-sm transition-all whitespace-nowrap" onclick="scrollToSection('profile-section')">
+<span class="material-symbols-outlined text-sm">badge</span>
+<span>User Profile</span>
+</button>
+<button class="settings-nav-btn flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-left font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" onclick="scrollToSection('regional-section')">
+<span class="material-symbols-outlined text-sm">public</span>
+<span>Regional Defaults</span>
+</button>
+<button class="settings-nav-btn flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-left font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" onclick="scrollToSection('units-section')">
+<span class="material-symbols-outlined text-sm">straighten</span>
+<span>Units &amp; Metrics</span>
+</button>
+<button class="settings-nav-btn flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-left font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" onclick="scrollToSection('inference-section')">
+<span class="material-symbols-outlined text-sm">memory</span>
+<span>Model Inference</span>
+</button>
+<button class="settings-nav-btn flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-left font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all whitespace-nowrap" onclick="scrollToSection('notifications-section')">
+<span class="material-symbols-outlined text-sm">notifications_active</span>
+<span>Notifications</span>
+</button>
+</nav>
+<!-- Soil / Field Telemetry Mini-card -->
+<div class="hidden lg:flex flex-col bg-surface-container-low p-space-md rounded-xl mt-space-md">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Telemetry Feed Status</span>
+<div class="mt-space-xs flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">Sub-meter Mesh</span>
+<span class="px-space-xs py-space-3xs rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md font-semibold">Optimal</span>
+</div>
+<div class="mt-space-2xs flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">Agri-Cloud Ingestion</span>
+<span class="font-label-md text-label-md text-secondary font-semibold">99.94%</span>
+</div>
+</div>
+</div>
+<!-- Right Configuration Stack -->
+<div class="lg:col-span-9 flex flex-col gap-space-xl">
+<!-- Section 1: User Profile -->
+<section class="bg-surface-container-lowest p-space-lg lg:p-space-xl rounded-xl shadow-sm transition-all" id="profile-section">
+<div class="flex items-center justify-between pb-space-md mb-space-lg">
+<div>
+<span class="font-label-md text-label-md text-secondary uppercase font-semibold">Section 01</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Identity &amp; Organization</h2>
+</div>
+<span class="inline-flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs text-secondary">verified_user</span>
+            Verified Seat
+          </span>
+</div>
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-space-lg bg-surface-container-low p-space-md sm:p-space-lg rounded-xl">
+<div class="relative shrink-0">
+<img alt="Dr. Sarah Chen" class="w-24 h-24 rounded-xl object-cover shadow-sm ring-4 ring-surface-container-lowest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNzAiAp8FU4PwCxGWQtm4P_DX91bhVgh2SFavPKPRFU8E0chAGN-L1AeWRB6mLFhf6Q7MufRB_YRg0OalYkRXQNTQbxYPWoB5Mcv-EsLicSiZEqjpe2DlXErHLCTEmu7Dk72zLhhZ4JQdOjjwPULL6XseNQV3dklNc6dVhYZ-eWFEe7QSWONyP4tvFxdWi1twV9gQCrftH-Lfjwi8fF42X-7ZzHKUsrgCKLdPt_WJ68F4Q1xaovcFAuA"/>
+<div class="absolute -bottom-1 -right-1 bg-secondary text-on-secondary w-6 h-6 rounded-full flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-xs">biotech</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex flex-wrap items-center gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-primary">Dr. Sarah Chen</h3>
+<span class="px-space-xs py-space-3xs rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold">
+                Lead Data Scientist
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-medium mt-space-3xs">
+              Senior Agronomist / Agricultural Data Scientist
+            </p>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-space-2xs mt-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="inline-flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-xs text-secondary">mail</span>
+                sarah.chen@agrivision.ai
+              </span>
+<span class="inline-flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-xs text-secondary">corporate_fare</span>
+                Agronomic Research &amp; Advisory Group
+              </span>
+</div>
+</div>
+</div>
+<!-- Read-only Prototype Callout -->
+<div class="mt-space-md flex items-start gap-space-sm bg-surface-container p-space-md rounded-lg">
+<span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="font-semibold text-on-surface">Prototype Environment Notice:</strong> Authentication and user access controls will be managed via OAuth2 in future releases. Single Sign-On (SSO) and multi-factor hardware keys remain locked to read-only mode for this research build.
+          </p>
+</div>
+</section>
+<!-- Section 2: Regional Defaults -->
+<section class="bg-surface-container-lowest p-space-lg lg:p-space-xl rounded-xl shadow-sm" id="regional-section">
+<div class="pb-space-md mb-space-lg">
+<span class="font-label-md text-label-md text-secondary uppercase font-semibold">Section 02</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Preferences &amp; Regional Defaults</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-3xs">
+            Preset the spatial and phenological initialization criteria for quick model forecasting.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- State Selector -->
+<div class="flex flex-col gap-space-2xs">
+<label class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-space-2xs" for="default-state">
+<span class="material-symbols-outlined text-xs text-secondary">map</span>
+              Default State / Region
+            </label>
+<div class="relative">
+<select class="w-full bg-surface-container-low px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-surface appearance-none focus:outline-none focus:bg-surface-container-lowest shadow-sm pr-10 cursor-pointer" id="default-state">
+<option selected="" value="maharashtra">Maharashtra</option>
+<option value="punjab">Punjab</option>
+<option value="karnataka">Karnataka</option>
+<option value="madhya-pradesh">Madhya Pradesh</option>
+<option value="uttar-pradesh">Uttar Pradesh</option>
+<option value="tamil-nadu">Tamil Nadu</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Zone: Western Peninsular Plateau</span>
+</div>
+<!-- Crop Selector -->
+<div class="flex flex-col gap-space-2xs">
+<label class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-space-2xs" for="default-crop">
+<span class="material-symbols-outlined text-xs text-secondary">grass</span>
+              Default Crop Specimen
+            </label>
+<div class="relative">
+<select class="w-full bg-surface-container-low px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-surface appearance-none focus:outline-none focus:bg-surface-container-lowest shadow-sm pr-10 cursor-pointer" id="default-crop">
+<option selected="" value="rice">Rice (Oryza sativa)</option>
+<option value="wheat">Wheat (Triticum aestivum)</option>
+<option value="cotton">Cotton (Gossypium hirsutum)</option>
+<option value="sugarcane">Sugarcane (Saccharum officinarum)</option>
+<option value="maize">Maize (Zea mays)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">High-water transpiration cultivar</span>
+</div>
+<!-- Season Selector -->
+<div class="flex flex-col gap-space-2xs">
+<label class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-space-2xs" for="default-season">
+<span class="material-symbols-outlined text-xs text-secondary">calendar_month</span>
+              Default Season
+            </label>
+<div class="relative">
+<select class="w-full bg-surface-container-low px-space-md py-space-sm rounded-lg font-body-md text-body-md text-on-surface appearance-none focus:outline-none focus:bg-surface-container-lowest shadow-sm pr-10 cursor-pointer" id="default-season">
+<option selected="" value="kharif">Kharif (Monsoon Cycle)</option>
+<option value="rabi">Rabi (Winter Cycle)</option>
+<option value="zaid">Zaid (Summer Cycle)</option>
+<option value="annual">Whole Year Continuous</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Sowing: Jun–Jul | Harvest: Sep–Oct</span>
+</div>
+</div>
+</section>
+<!-- Section 3: Units & Metrics -->
+<section class="bg-surface-container-lowest p-space-lg lg:p-space-xl rounded-xl shadow-sm" id="units-section">
+<div class="pb-space-md mb-space-lg">
+<span class="font-label-md text-label-md text-secondary uppercase font-semibold">Section 03</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Units &amp; Measurement Standards</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-3xs">
+            Set mathematical scales for predictive yields, chemical application metrics, and weather sensors.
+          </p>
+</div>
+<div class="flex flex-col gap-space-lg">
+<!-- Crop Yield Unit Radio Selection -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md font-semibold text-on-surface">
+              Crop Yield Normalization Unit
+            </label>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<label class="flex items-center gap-space-sm p-space-md bg-surface-container-low rounded-lg cursor-pointer hover:bg-surface-container transition-colors group">
+<input checked="" class="w-4 h-4 text-secondary accent-primary focus:ring-secondary" name="yield_unit" type="radio" value="t/ha"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Metric Tonnes / ha</span>
+<span class="font-label-md text-label-md text-on-surface-variant">t/ha (Standard FAO Index)</span>
+</div>
+</label>
+<label class="flex items-center gap-space-sm p-space-md bg-surface-container-low rounded-lg cursor-pointer hover:bg-surface-container transition-colors group">
+<input class="w-4 h-4 text-secondary accent-primary focus:ring-secondary" name="yield_unit" type="radio" value="kg/ha"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Kilograms / ha</span>
+<span class="font-label-md text-label-md text-on-surface-variant">kg/ha (Microplot precision)</span>
+</div>
+</label>
+<label class="flex items-center gap-space-sm p-space-md bg-surface-container-low rounded-lg cursor-pointer hover:bg-surface-container transition-colors group">
+<input class="w-4 h-4 text-secondary accent-primary focus:ring-secondary" name="yield_unit" type="radio" value="q/ac"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Quintals / Acre</span>
+<span class="font-label-md text-label-md text-on-surface-variant">q/ac (Regional commerce)</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Secondary Metric Tiles -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-xs">
+<!-- NPK Units -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">Fertilizer Nutrients (N, P, K)</span>
+<span class="material-symbols-outlined text-secondary text-sm">science</span>
+</div>
+<div class="mt-space-xs font-headline-sm text-headline-sm text-primary">kg/ha</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-3xs">Kilograms per hectare</p>
+</div>
+<span class="inline-block mt-space-sm text-secondary font-label-md text-label-md font-semibold">Active Calibrated Default</span>
+</div>
+<!-- Temperature Scale -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">Atmospheric Temperature</span>
+<span class="material-symbols-outlined text-secondary text-sm">thermostat</span>
+</div>
+<div class="mt-space-xs font-headline-sm text-headline-sm text-primary">Celsius (°C)</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-3xs">WMO Surface Station standard</p>
+</div>
+<span class="inline-block mt-space-sm text-secondary font-label-md text-label-md font-semibold">Locked to Metric SI</span>
+</div>
+<!-- Rainfall Scale -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">Pluviometric Precipitation</span>
+<span class="material-symbols-outlined text-secondary text-sm">water_drop</span>
+</div>
+<div class="mt-space-xs font-headline-sm text-headline-sm text-primary">Millimeters (mm)</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-3xs">Cumulative seasonal depth</p>
+</div>
+<span class="inline-block mt-space-sm text-secondary font-label-md text-label-md font-semibold">Sensor Array Aligned</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Model Inference Defaults -->
+<section class="bg-surface-container-lowest p-space-lg lg:p-space-xl rounded-xl shadow-sm" id="inference-section">
+<div class="pb-space-md mb-space-lg">
+<span class="font-label-md text-label-md text-secondary uppercase font-semibold">Section 04</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Machine Learning Inference Engine</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-3xs">
+            Model weights, architecture targets, and dataset partitioning parameters.
+          </p>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Active Regressor Spec Card -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">account_tree</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold uppercase">Active Regressor Architecture</span>
+<h4 class="font-body-lg text-body-lg font-semibold text-primary">Random Forest Regressor (v1.4 - 300 Estimators)</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ensemble bagging regressor with Gini impurity feature importance</p>
+</div>
+</div>
+<span class="px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold self-start sm:self-auto">
+              R² Score: 0.854
+            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Training Partitioning -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col gap-space-2xs">
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">history_toggle_off</span>
+<span class="font-label-md text-label-md font-semibold">Fallback Dataset Partitioning</span>
+</div>
+<div class="font-body-md text-body-md font-semibold text-primary">
+                1997–2018 Training / 2019 Validation
+              </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Temporal holdout split isolating climactic variability to prevent cross-epoch leakage.
+              </p>
+</div>
+<!-- API Target -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col gap-space-2xs">
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">hub</span>
+<span class="font-label-md text-label-md font-semibold">API Endpoint Target</span>
+</div>
+<div class="font-body-md text-body-md font-semibold text-primary flex items-center gap-space-xs">
+<span>FastAPI Production Cluster (/predict)</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                gRPC / HTTP2 low-latency inference endpoint running on NVIDIA Triton clusters.
+              </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Notifications & Webhooks -->
+<section class="bg-surface-container-lowest p-space-lg lg:p-space-xl rounded-xl shadow-sm" id="notifications-section">
+<div class="pb-space-md mb-space-lg">
+<span class="font-label-md text-label-md text-secondary uppercase font-semibold">Section 05</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Automated Intelligence Notifications</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-3xs">
+            Threshold warnings, seasonal recalculations, and ministerial agronomic updates.
+          </p>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-space-md bg-surface-container-low rounded-lg">
+<div class="flex items-start gap-space-md pr-space-md">
+<span class="material-symbols-outlined text-secondary mt-0.5">model_training</span>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-primary">Seasonal data model retrain alerts</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Notify via telemetry push when newer crop-yield regression weights become available.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" id="toggle-retrain" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-secondary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</label>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-space-md bg-surface-container-low rounded-lg">
+<div class="flex items-start gap-space-md pr-space-md">
+<span class="material-symbols-outlined text-secondary mt-0.5">warning_amber</span>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-primary">Outlier yield deviation notifications</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Immediate alert when field sensory readings deviate &gt;20% from historical moving average.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" id="toggle-outliers" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-secondary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</label>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-space-md bg-surface-container-low rounded-lg">
+<div class="flex items-start gap-space-md pr-space-md">
+<span class="material-symbols-outlined text-secondary mt-0.5">cloud_sync</span>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-primary">Dataset updates from Ministry of Agriculture</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Stream newly published rainfall, MSP, and acreage gazette bulletins straight into feature space.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" id="toggle-ministry" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-secondary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Bottom Save Dock -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-body-sm text-body-sm" id="last-saved-meta">Last saved: 12 minutes ago by Dr. Sarah Chen</span>
+</div>
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<button class="w-full sm:w-auto px-space-lg py-2.5 rounded-lg bg-surface-container text-on-surface font-body-md text-body-md font-medium hover:bg-surface-container-high transition-colors text-center" onclick="resetToDefaults()" type="button">
+            Discard Changes
+          </button>
+<button class="w-full sm:w-auto px-space-xl py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-body-md text-body-md font-semibold transition-all shadow-sm flex items-center justify-center gap-space-xs group" id="save-button" onclick="handleSavePreferences()" type="button">
+<span class="material-symbols-outlined text-sm transition-transform group-hover:scale-110">save</span>
+<span id="save-button-label">Save Preferences</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    
+    // Smooth scroll into view
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // Update active nav button state
+    document.querySelectorAll('.settings-nav-btn').forEach(btn => {
+      btn.classList.remove('bg-primary', 'text-on-primary');
+      btn.classList.add('text-on-surface-variant');
+    });
+
+    const activeBtn = event.currentTarget;
+    if (activeBtn) {
+      activeBtn.classList.remove('text-on-surface-variant');
+      activeBtn.classList.add('bg-primary', 'text-on-primary');
+    }
+  }
+
+  function handleSavePreferences() {
+    const btn = document.getElementById('save-button');
+    const label = document.getElementById('save-button-label');
+    const meta = document.getElementById('last-saved-meta');
+
+    // Visual loading state
+    btn.disabled = true;
+    label.innerText = 'Saving...';
+    btn.classList.add('opacity-80');
+
+    setTimeout(() => {
+      btn.disabled = false;
+      label.innerText = 'Preferences Saved!';
+      btn.classList.remove('bg-primary', 'hover:bg-primary-container');
+      btn.classList.add('bg-secondary');
+      
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      meta.innerText = `Last saved: Just now (${timeStr}) by Dr. Sarah Chen`;
+
+      setTimeout(() => {
+        label.innerText = 'Save Preferences';
+        btn.classList.remove('bg-secondary');
+        btn.classList.add('bg-primary', 'hover:bg-primary-container');
+        btn.classList.remove('opacity-80');
+      }, 2500);
+    }, 600);
+  }
+
+  function resetToDefaults() {
+    document.getElementById('default-state').value = 'maharashtra';
+    document.getElementById('default-crop').value = 'rice';
+    document.getElementById('default-season').value = 'kharif';
+    
+    const defaultRadio = document.querySelector('input[name="yield_unit"][value="t/ha"]');
+    if (defaultRadio) defaultRadio.checked = true;
+
+    document.getElementById('toggle-retrain').checked = true;
+    document.getElementById('toggle-outliers').checked = true;
+    document.getElementById('toggle-ministry').checked = true;
+
+    const label = document.getElementById('save-button-label');
+    label.innerText = 'Reset Done';
+    setTimeout(() => {
+      label.innerText = 'Save Preferences';
+    }, 1500);
+  }
+</script></main></div></body></html>

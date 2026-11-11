@@ -1,0 +1,306 @@
+<div class="flex flex-col w-full gap-space-xl">
+<!-- Page Header & Greeting -->
+<section class="flex flex-col md:flex-row md:items-center md:justify-between gap-space-md">
+<div class="flex flex-col gap-space-3xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1.5 px-space-xs py-space-3xs rounded-full bg-secondary/10 text-secondary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+          Random Forest Model v1.4 Active
+        </span>
+<span class="text-on-surface-variant font-label-md text-label-md hidden sm:inline">• Test Baseline 2019</span>
+</div>
+<h1 class="font-display-sm text-display-sm text-primary tracking-tight">Good morning, Dr. Sarah</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Your agricultural intelligence overview and calibrated decision-support indicators.</p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<a class="inline-flex items-center gap-space-xs px-space-md py-space-sm bg-primary hover:bg-primary-container text-on-primary rounded-lg font-body-md text-body-md font-semibold transition-all shadow-sm hover:shadow-md" data-path="yield-prediction" href="#">
+<span>Predict Yield</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- Prototype Advisory Banner -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-high text-on-surface-variant rounded-lg shadow-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-sm">science</span>
+<p class="font-body-sm text-body-sm">
+<strong class="font-semibold text-on-surface">Prototype Evaluation Environment:</strong> Demonstration values calibrated for model validation. Calculations reflect multi-variate statistical regressions.
+      </p>
+</div>
+<span class="hidden lg:inline-flex font-label-md text-label-md text-on-surface-variant bg-surface-container-lowest px-space-xs py-space-3xs rounded">ID: RF-REG-2019</span>
+</div>
+<!-- Top Summary Cards (4-column grid) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1: Latest Predicted Yield -->
+<div class="flex flex-col justify-between p-space-lg bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Latest Predicted Yield</span>
+<span class="inline-flex items-center px-space-xs py-space-3xs rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md">
+          Benchmark
+        </span>
+</div>
+<div class="my-space-sm">
+<div class="flex items-baseline gap-space-2xs">
+<span class="font-metric-num text-metric-num text-primary">3.21</span>
+<span class="font-body-md text-body-md text-on-surface-variant">t/ha</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Baseline crop reference</span>
+<span class="material-symbols-outlined text-secondary text-base">eco</span>
+</div>
+</div>
+<!-- Card 2: Selected Crop -->
+<div class="flex flex-col justify-between p-space-lg bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Selected Crop</span>
+<span class="material-symbols-outlined text-secondary text-lg">spa</span>
+</div>
+<div class="my-space-sm">
+<span class="font-metric-num text-metric-num text-primary">Rice</span>
+</div>
+<div class="pt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Paddy grain variety (Oryza)</span>
+</div>
+</div>
+<!-- Card 3: Selected Season -->
+<div class="flex flex-col justify-between p-space-lg bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Selected Season</span>
+<span class="material-symbols-outlined text-secondary text-lg">calendar_month</span>
+</div>
+<div class="my-space-sm">
+<span class="font-metric-num text-metric-num text-primary">Kharif</span>
+</div>
+<div class="pt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Monsoon cycle cultivation</span>
+</div>
+</div>
+<!-- Card 4: Last Prediction -->
+<div class="flex flex-col justify-between p-space-lg bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Last Prediction</span>
+<span class="material-symbols-outlined text-secondary text-lg">schedule</span>
+</div>
+<div class="my-space-sm">
+<span class="font-metric-num text-metric-num text-primary">Today</span>
+</div>
+<div class="pt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">10:42 AM • Session Demo</span>
+</div>
+</div>
+</section>
+<!-- Main Content: Historical Chart + Model Metrics -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Card: Yield Overview & Historical Trends (60% ~ 7 cols) -->
+<div class="lg:col-span-7 flex flex-col p-space-lg bg-surface-container-lowest rounded-xl shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs pb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Yield Overview &amp; Historical Trends</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Historical yield patterns across dataset cycles (1997–2019).</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 font-label-md text-label-md text-secondary bg-secondary/10 px-space-xs py-space-3xs rounded">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Actual Observed
+          </span>
+<span class="inline-flex items-center gap-1 font-label-md text-label-md text-primary bg-surface-container px-space-xs py-space-3xs rounded">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 2019 Holdout
+          </span>
+</div>
+</div>
+<!-- Area Chart Visualization -->
+<div class="relative w-full h-72 my-space-xs select-none">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 540 220">
+<defs>
+<lineargradient id="yieldAreaGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#006c48" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#006c48" stop-opacity="0.00"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Grid lines & y-axis values -->
+<g class="text-outline-variant font-label-md" opacity="0.6">
+<line stroke="currentColor" stroke-dasharray="3 3" x1="35" x2="520" y1="20" y2="20"></line>
+<text class="text-[10px]" fill="#717973" text-anchor="end" x="30" y="24">4.0</text>
+<line stroke="currentColor" stroke-dasharray="3 3" x1="35" x2="520" y1="70" y2="70"></line>
+<text class="text-[10px]" fill="#717973" text-anchor="end" x="30" y="74">3.5</text>
+<line stroke="currentColor" stroke-dasharray="3 3" x1="35" x2="520" y1="120" y2="120"></line>
+<text class="text-[10px]" fill="#717973" text-anchor="end" x="30" y="124">3.0</text>
+<line stroke="currentColor" stroke-dasharray="3 3" x1="35" x2="520" y1="170" y2="170"></line>
+<text class="text-[10px]" fill="#717973" text-anchor="end" x="30" y="174">2.5</text>
+<line stroke="#c1c8c2" x1="35" x2="520" y1="200" y2="200"></line>
+<text class="text-[10px]" fill="#717973" text-anchor="end" x="30" y="204">2.0</text>
+</g>
+<!-- Area under curve -->
+<path d="M 45 160 
+                   C 110 155, 140 142, 180 135 
+                   C 220 128, 260 148, 310 115 
+                   C 360 85, 410 95, 450 82 
+                   C 480 72, 500 75, 515 76 
+                   L 515 200 L 45 200 Z" fill="url(#yieldAreaGrad)"></path>
+<!-- Trend line -->
+<path d="M 45 160 
+                   C 110 155, 140 142, 180 135 
+                   C 220 128, 260 148, 310 115 
+                   C 360 85, 410 95, 450 82 
+                   C 480 72, 500 75, 515 76" fill="none" stroke="#006c48" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Key Data Markers -->
+<circle cx="45" cy="160" fill="#ffffff" r="3.5" stroke="#006c48" stroke-width="2"></circle>
+<circle cx="120" cy="150" fill="#006c48" r="3"></circle>
+<circle cx="180" cy="135" fill="#006c48" r="3"></circle>
+<circle cx="250" cy="132" fill="#006c48" r="3"></circle>
+<circle cx="310" cy="115" fill="#006c48" r="3"></circle>
+<circle cx="380" cy="92" fill="#006c48" r="3"></circle>
+<circle cx="450" cy="82" fill="#ffffff" r="3.5" stroke="#006c48" stroke-width="2"></circle>
+<!-- Highlighted Test Point 2019 -->
+<line stroke="#012d1d" stroke-dasharray="2 2" stroke-width="1.5" x1="515" x2="515" y1="20" y2="200"></line>
+<circle cx="515" cy="76" fill="#012d1d" r="6"></circle>
+<circle cx="515" cy="76" fill="#006c48" fill-opacity="0.2" r="11"></circle>
+</svg>
+<!-- Tooltip Pill over 2019 Test Point -->
+<div class="absolute top-8 right-0 sm:right-4 bg-primary text-on-primary px-space-sm py-space-2xs rounded-lg shadow-md flex flex-col pointer-events-none">
+<div class="flex items-center gap-1 font-label-md text-label-md text-secondary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+            Holdout Observation
+          </div>
+<span class="font-headline-sm text-headline-sm leading-tight text-surface-container-lowest font-bold">3.24 t/ha</span>
+<span class="font-label-md text-label-md text-on-primary-container">Season 2019 Test</span>
+</div>
+<!-- X-axis Labels -->
+<div class="flex justify-between pl-8 pr-1 pt-space-2xs text-on-surface-variant font-label-md text-label-md">
+<span>1998</span>
+<span>2002</span>
+<span>2006</span>
+<span>2010</span>
+<span>2014</span>
+<span>2018</span>
+<span class="font-bold text-primary">2019 (Test)</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-on-surface-variant">
+<p class="font-body-sm text-body-sm">Historical yield patterns from the available agricultural dataset.</p>
+<span class="font-label-md text-label-md text-secondary hidden sm:inline">Unit: metric tonnes / hectare</span>
+</div>
+</div>
+<!-- Right Card: Model Overview (40% ~ 5 cols) -->
+<div class="lg:col-span-5 flex flex-col justify-between p-space-lg bg-surface-container-lowest rounded-xl shadow-sm">
+<div>
+<div class="flex items-start justify-between pb-space-md">
+<div>
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary">Algorithm Architecture</span>
+<h2 class="font-headline-sm text-headline-sm text-primary pt-space-3xs">Random Forest Regression</h2>
+</div>
+<span class="inline-flex items-center px-space-xs py-space-3xs rounded bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold">
+            v1.4.0
+          </span>
+</div>
+<!-- Model Telemetry Metrics Rows -->
+<div class="flex flex-col gap-space-xs">
+<!-- MAE -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Mean Absolute Error (MAE)</span>
+<span class="font-body-sm text-body-sm text-on-surface">Average absolute variance</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-semibold text-primary">0.2421 <span class="text-body-sm font-normal text-on-surface-variant">t/ha</span></span>
+</div>
+<!-- RMSE -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Root Mean Squared Error (RMSE)</span>
+<span class="font-body-sm text-body-sm text-on-surface">Penalized outlier measure</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-semibold text-primary">0.3651 <span class="text-body-sm font-normal text-on-surface-variant">t/ha</span></span>
+</div>
+<!-- R² -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Coefficient of Det. (R²)</span>
+<span class="font-body-sm text-body-sm text-on-surface">Variance explained</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-semibold text-secondary">0.8502</span>
+</div>
+<!-- Test Period -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Evaluation Cohort</span>
+<span class="font-body-sm text-body-sm text-on-surface">Unseen partition</span>
+</div>
+<span class="font-body-md text-body-md font-semibold text-primary">2019 Unseen Dataset</span>
+</div>
+</div>
+</div>
+<!-- Explanatory Context Box -->
+<div class="mt-space-md p-space-sm bg-surface-container rounded-lg">
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Evaluated on an unseen 2019 test set. R² of 0.8502 represents variance explained by the model across test observations (not a percentage accuracy claim).
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Quick Actions (3 interactive cards) -->
+<section class="flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-3xs">
+<h2 class="font-headline-sm text-headline-sm text-primary">Quick Actions</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Direct navigation into quantitative modules and agronomic parameter analyzers.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Action 1: Predict Crop Yield -->
+<div class="flex flex-col justify-between p-space-lg bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all group">
+<div>
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-space-md text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-space-2xs">Predict Crop Yield</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Input soil nutrients, weather, state, and season parameters to calculate estimated yield in t/ha.
+          </p>
+</div>
+<div class="pt-space-lg">
+<a class="inline-flex items-center gap-space-xs text-primary font-body-md text-body-md font-semibold hover:text-secondary transition-colors" data-path="yield-prediction" href="#">
+<span>Start Prediction</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Action 2: View Recommendations -->
+<div class="flex flex-col justify-between p-space-lg bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all group">
+<div>
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center mb-space-md text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-space-2xs">View Recommendations</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Decision-support observations tailored to nitrogen, climate, and yield variances.
+          </p>
+</div>
+<div class="pt-space-lg">
+<a class="inline-flex items-center gap-space-xs text-primary font-body-md text-body-md font-semibold hover:text-secondary transition-colors" data-path="recommendations" href="#">
+<span>Open Recommendations</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Action 3: Explore Insights -->
+<div class="flex flex-col justify-between p-space-lg bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all group">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center mb-space-md text-on-surface-variant group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">bar_chart</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-space-2xs">Explore Insights</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Analyze feature importance rankings, actual vs predicted diagnostics, and transparency limits.
+          </p>
+</div>
+<div class="pt-space-lg">
+<a class="inline-flex items-center gap-space-xs text-primary font-body-md text-body-md font-semibold hover:text-secondary transition-colors" data-path="insights" href="#">
+<span>View Model Diagnostics</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</div>
