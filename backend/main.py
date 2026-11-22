@@ -19,7 +19,7 @@ from typing import Literal
 
 import jwt
 from bson import ObjectId
-from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from google.auth.transport.requests import Request as GoogleRequest
@@ -255,6 +255,51 @@ def predict(data: dict, user=Depends(current_user), db=Depends(get_db)):
               'created_at': now(), 'model_version': metadata.get('version', metadata.get('model_version', 'existing-trained-model'))}
     record['_id'] = db.predictions.insert_one(record).inserted_id
     return public_prediction(record)
+
+@app.post('/api/disease/predict')
+async def predict_rice_disease(
+    file: UploadFile = File(...),
+    user=Depends(current_user)
+):
+    from . import disease_service
+
+    # Check whether a file was uploaded
+    if not file.filename:
+        raise HTTPException(400, 'Please upload a rice leaf image.')
+
+    try:
+        # Read at most 10 MB + 1 byte to detect oversized uploads
+        image_bytes = await file.read(10 * 1024 * 1024 + 1)
+
+        if not image_bytes:
+            raise HTTPException(400, 'Uploaded image is empty.')
+
+        if len(image_bytes) > 10 * 1024 * 1024:
+            raise HTTPException(413, 'Image size must not exceed 10 MB.')
+
+        # Send image to our trained rice disease model
+        result = disease_service.predict_disease(image_bytes)
+
+        return {
+            'filename': file.filename,
+            'crop': 'Rice',
+            'prediction': result
+        }
+
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+
+    except HTTPException:
+        raise
+
+    except Exception:
+        raise HTTPException(
+            503,
+            'Rice disease prediction is temporarily unavailable.'
+        )
+
+    finally:
+        await file.close()
 
 @app.get('/api/admin/overview')
 def admin_overview(user=Depends(admin_user), db=Depends(get_db)):

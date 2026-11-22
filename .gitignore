@@ -14,3 +14,9 @@ test-results/
 playwright-report/
 .vercel/
 tmp/
+
+# Rice disease model training files
+agrivision-disease/.venv/
+agrivision-disease/data/
+agrivision-disease/**/__pycache__/
+
