@@ -1,28 +1,73 @@
 {
   "name": "Rice leaf disease detection",
-  "architecture": "MobileNetV3-Large",
-  "version": "rice-mobilenetv3-fp32-f9d1659dbbe4",
+  "architecture": "EfficientNet-B0",
+  "version": "rice-efficientnet-b0-fp32-f1cef7b10cda",
   "classes": [
     "Bacterial Leaf Blight",
+    "Bacterial Streak",
+    "Bakanae",
     "Brown Spot",
+    "False Smut",
+    "Grassy Stunt Virus",
     "Healthy Rice Leaf",
+    "Rice Hispa",
     "Leaf Blast",
     "Leaf scald",
     "Narrow Brown Leaf Spot",
-    "Rice Hispa",
-    "Sheath Blight"
+    "Neck Blast",
+    "Ragged Stunt Virus",
+    "Sheath Blight",
+    "Sheath Rot",
+    "Stem Rot",
+    "Tungro"
   ],
-  "checkpoint_sha256": "f9d1659dbbe44391154a3e48b4b833c07b2672854d8aabbbafb4a42f9534707a",
-  "runtime_artifact_sha256": "97f77e70da5ff65901ab66c5050bb54110b27ab9ffb72fdf898b17803f8be665",
-  "checkpoint_size_bytes": 17063577,
-  "runtime_size_bytes": 16839120,
+  "source_classes": [
+    "Bacterial Blight",
+    "Bacterial Streak",
+    "Bakanae",
+    "Brown Spot",
+    "False Smut",
+    "Grassy Stunt Virus",
+    "Healthy",
+    "Hispa",
+    "Leaf Blast",
+    "Leaf Scald",
+    "Narrow Brown Spot",
+    "Neck Blast",
+    "Ragged Stunt Virus",
+    "Sheath Blight",
+    "Sheath Rot",
+    "Stem Rot",
+    "Tungro"
+  ],
+  "class_aliases": {
+    "Bacterial Blight": "Bacterial Leaf Blight",
+    "Healthy": "Healthy Rice Leaf",
+    "Hispa": "Rice Hispa",
+    "Leaf Scald": "Leaf scald",
+    "Narrow Brown Spot": "Narrow Brown Leaf Spot"
+  },
+  "runtime_artifact_sha256": "f1cef7b10cdac8a11e8e6e42ff964ea0b82c2bbf89d9f4aacabb624dae46e72d",
+  "runtime_size_bytes": 16091967,
   "runtime": "ONNX Runtime CPU, FP32, one inference thread",
+  "pretrained": true,
   "retrained": false,
   "quantized": false,
+  "source": {
+    "repository": "https://huggingface.co/Huyt/rice-leaf-disease-efficientnet-b0",
+    "revision": "a12e09fd765eda2b846836a965e951151a9125f7",
+    "weights_file": "model.safetensors",
+    "weights_sha256": "33e38196b5726796cdaccfdfa906f8db8524b087b4d5e13d87de7a1a5e118023",
+    "weights_size_bytes": 16318452,
+    "license": "Apache-2.0",
+    "parameters": 4029325,
+    "export": "Strict safetensors load into the official timm EfficientNet-B0 architecture; FP32 ONNX opset17, no retraining or quantization."
+  },
   "preprocessing": {
-    "resize_short_edge": 232,
+    "resize_short_edge": 256,
     "center_crop": 224,
-    "interpolation": "PIL bilinear",
+    "interpolation": "PIL bicubic",
+    "crop_pct": 0.875,
     "color": "RGB",
     "mean": [
       0.485,
@@ -35,102 +80,45 @@
       0.225
     ]
   },
+  "publisher_evaluation": {
+    "status": "publisher_reported_and_locally_reproduced",
+    "accuracy": 0.9709,
+    "macro_f1": 0.9473,
+    "sample_count": 3984,
+    "training_sample_count": 18601,
+    "validation_sample_count": 3984,
+    "split_manifest_sha256": "54c9b726eb05a0d6733fffdb70672e5da98f5fb076e0b8a2fb9fe5b14e2dbb81",
+    "note": "Author describes exact deduplication and group-aware 70/15/15 splits, but external field performance is unmeasured.",
+    "source_url": "https://huggingface.co/Huyt/rice-leaf-disease-efficientnet-b0/blob/a12e09fd765eda2b846836a965e951151a9125f7/README.md",
+    "provenance": "Publisher-reported metric; this project also reran the fixed publisher test split on the original downloaded photos."
+  },
   "metrics": {
-    "status": "supplied_validation_only",
-    "best_val_macro_f1": 0.804127590102798,
-    "test_accuracy": null,
-    "note": "Validation macro F1 comes from the supplied checkpoint. Test images and split CSV are absent, so held-out performance could not be independently recomputed.",
-    "caveat": "Validation macro F1 comes from the supplied checkpoint. Test images and split CSV are absent, so held-out performance could not be independently recomputed.",
-    "supplied_confusion_matrix": {
-      "matrix": [
-        [
-          18,
-          0,
-          0,
-          3,
-          4,
-          2,
-          0,
-          0
-        ],
-        [
-          1,
-          31,
-          3,
-          1,
-          1,
-          3,
-          0,
-          1
-        ],
-        [
-          0,
-          2,
-          21,
-          0,
-          0,
-          0,
-          1,
-          0
-        ],
-        [
-          3,
-          7,
-          0,
-          33,
-          3,
-          0,
-          0,
-          0
-        ],
-        [
-          1,
-          1,
-          0,
-          1,
-          21,
-          2,
-          3,
-          0
-        ],
-        [
-          1,
-          1,
-          0,
-          2,
-          0,
-          13,
-          0,
-          1
-        ],
-        [
-          0,
-          0,
-          2,
-          0,
-          1,
-          0,
-          30,
-          0
-        ],
-        [
-          0,
-          1,
-          0,
-          3,
-          2,
-          1,
-          0,
-          34
-        ]
-      ],
-      "sample_count": 259,
-      "correct_count": 201,
-      "accuracy": 0.7760617760617761,
-      "source": "agrivision-disease/models/rice_disease_confusion_matrix_finetuned.png",
-      "source_sha256": "073f6142e8917762e3455343ff120c5a9194e1f86f2e36239775c748eb40e7b1",
-      "provenance": "Manually transcribed from the supplied finetuned confusion-matrix image, not rerun. The image contains no checkpoint hash or dataset provenance, so its link to this checkpoint cannot be independently verified."
-    }
+    "status": "reproduced_publisher_test_split",
+    "test_accuracy": 0.9706325301204819,
+    "test_macro_f1": 0.945073382044176,
+    "sample_count": 3984,
+    "accuracy_wilson95": [
+      0.9649193812088137,
+      0.9754389319197718
+    ],
+    "shared_class_comparison": {
+      "sample_count": 3246,
+      "replacement_accuracy": 0.9679605668515096,
+      "existing_model_accuracy": 0.4467036352433765,
+      "classes": [
+        "Bacterial Blight",
+        "Brown Spot",
+        "Healthy",
+        "Hispa",
+        "Leaf Blast",
+        "Leaf Scald",
+        "Narrow Brown Spot",
+        "Sheath Blight"
+      ]
+    },
+    "report_file": "backend/models/disease_evaluation.json",
+    "note": "Reproduced locally using the publisher fixed held-out test split and the runtime model with canonical preprocessing.",
+    "caveat": "This reproduces one source dataset split, not independent field accuracy. The 15-image support classes have uncertain per-class estimates; verify results with local field photos and qualified crop advisers."
   },
   "parity": {
     "status": "passed",
@@ -141,7 +129,7 @@
           224,
           224
         ],
-        "max_absolute_logit_error": 5.692243576049805e-06,
+        "max_absolute_logit_error": 3.933906555175781e-06,
         "same_top_class": true
       },
       {
@@ -149,7 +137,7 @@
           321,
           245
         ],
-        "max_absolute_logit_error": 3.0994415283203125e-06,
+        "max_absolute_logit_error": 3.993511199951172e-06,
         "same_top_class": true
       },
       {
@@ -157,55 +145,38 @@
           245,
           321
         ],
-        "max_absolute_logit_error": 3.7141144275665283e-06,
+        "max_absolute_logit_error": 2.25752592086792e-06,
         "same_top_class": true
       },
       {
         "size": [
-          641,
-          480
+          700,
+          300
         ],
-        "max_absolute_logit_error": 5.334615707397461e-06,
+        "max_absolute_logit_error": 3.5762786865234375e-06,
         "same_top_class": true
       },
       {
         "size": [
-          480,
-          641
+          4000,
+          3000
         ],
-        "max_absolute_logit_error": 3.591179847717285e-06,
-        "same_top_class": true
-      },
-      {
-        "size": [
-          232,
-          232
-        ],
-        "max_absolute_logit_error": 6.67572021484375e-06,
-        "same_top_class": true
-      },
-      {
-        "size": [
-          17,
-          19
-        ],
-        "max_absolute_logit_error": 7.601454854011536e-06,
-        "same_top_class": true
-      },
-      {
-        "size": [
-          1024,
-          257
-        ],
-        "max_absolute_logit_error": 3.814697265625e-06,
+        "max_absolute_logit_error": 3.993511199951172e-06,
         "same_top_class": true
       }
     ],
-    "note": "Deterministic synthetic-image preprocessing and FP32 output parity; this is not a disease accuracy evaluation."
+    "note": "Seeded synthetic FP32 tensor and output parity against the downloaded safetensors weights and canonical timm preprocessing, including a 12MP image. This is not a disease accuracy evaluation."
+  },
+  "rollback": {
+    "metadata_file": "disease_metadata.mobilenetv3_original.json",
+    "artifact_file": "rice_disease_mobilenetv3_finetuned.onnx",
+    "checkpoint_file": "rice_disease_mobilenetv3_finetuned.pth"
   },
   "limitations": [
     "Rice classes only. Unrelated images still receive a rice class.",
     "Softmax scores are not calibrated diagnostic probabilities.",
-    "No retraining, quantization, pretrained-weight download or dataset alteration was performed."
+    "The publisher dropped Leaf Smut as unreliable labels; it is not a supported class.",
+    "Single-source published testing does not establish external field generalization; rare classes have small test supports.",
+    "No retraining or quantization was performed. Existing supplied model and checkpoint are retained for rollback."
   ]
 }

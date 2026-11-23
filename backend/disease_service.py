@@ -7,10 +7,12 @@ from .runtime_limits import memory_gate
 import warnings
 
 BASE = Path(__file__).resolve().parent
-MODEL_PATH = BASE / 'models' / 'rice_disease_mobilenetv3_finetuned.onnx'
+MODEL_PATH = BASE / 'models' / 'rice_disease_efficientnet_b0.onnx'
 METADATA_PATH = BASE / 'models' / 'disease_metadata.json'
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 MAX_IMAGE_PIXELS = 12_000_000
+RESIZE_SHORT_EDGE = 256
+CROP_SIZE = 224
 model_lock = memory_gate
 
 
@@ -48,7 +50,7 @@ def check_disease_model():
 
 
 def preprocess_image(image_bytes):
-    """Match torchvision PIL Resize(232), CenterCrop(224), ToTensor, Normalize."""
+    """Match the publisher's canonical 256px bicubic resize and 224px center crop."""
     import numpy as np
     from PIL import Image, UnidentifiedImageError
     if not isinstance(image_bytes, bytes) or not image_bytes:
@@ -67,9 +69,9 @@ def preprocess_image(image_bytes):
                 if getattr(source, 'is_animated', False):
                     raise ValueError('Please upload a single, still image.')
                 if width <= height:
-                    resized = (232, int(232 * height / width))
+                    resized = (RESIZE_SHORT_EDGE, int(RESIZE_SHORT_EDGE * height / width))
                 else:
-                    resized = (int(232 * width / height), 232)
+                    resized = (int(RESIZE_SHORT_EDGE * width / height), RESIZE_SHORT_EDGE)
                 if resized[0] * resized[1] > MAX_IMAGE_PIXELS:
                     raise ValueError('Image aspect ratio is too extreme. Crop around the rice leaf.')
                 # RGB conversion copies an already-RGB JPEG's entire decoded
@@ -81,12 +83,12 @@ def preprocess_image(image_bytes):
                     source.close()
                 try:
                     if image.size != resized:
-                        small = image.resize(resized, Image.Resampling.BILINEAR)
+                        small = image.resize(resized, Image.Resampling.BICUBIC)
                         image.close()
                         image = small
-                    left = int(round((image.width - 224) / 2.0))
-                    top = int(round((image.height - 224) / 2.0))
-                    with image.crop((left, top, left + 224, top + 224)) as crop:
+                    left = int(round((image.width - CROP_SIZE) / 2.0))
+                    top = int(round((image.height - CROP_SIZE) / 2.0))
+                    with image.crop((left, top, left + CROP_SIZE, top + CROP_SIZE)) as crop:
                         array = np.asarray(crop, dtype=np.float32).transpose(2, 0, 1) / np.float32(255.0)
                     array = (array - np.array([.485, .456, .406], dtype=np.float32)[:, None, None]) / np.array([.229, .224, .225], dtype=np.float32)[:, None, None]
                     return np.ascontiguousarray(array[None, ...])

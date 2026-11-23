@@ -1,6 +1,7 @@
 from io import BytesIO
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import json
 import numpy as np
 from PIL import Image
 import pytest
@@ -21,10 +22,29 @@ def test_export_provenance_and_artifact_hashes():
     assert metadata['parity']['input_tensors_exact']
     assert all(probe['same_top_class'] for probe in metadata['parity']['probes'])
     assert hashlib.sha256(service.MODEL_PATH.read_bytes()).hexdigest() == metadata['runtime_artifact_sha256']
-    checkpoint = service.BASE/'models'/'rice_disease_mobilenetv3_finetuned.pth'
-    assert hashlib.sha256(checkpoint.read_bytes()).hexdigest() == metadata['checkpoint_sha256']
-    assert metadata['metrics']['test_accuracy'] is None
-    matrix = metadata['metrics']['supplied_confusion_matrix']
+    assert metadata['source']['revision'] == 'a12e09fd765eda2b846836a965e951151a9125f7'
+    assert metadata['source']['weights_sha256'] == '33e38196b5726796cdaccfdfa906f8db8524b087b4d5e13d87de7a1a5e118023'
+    assert metadata['source']['license'] == 'Apache-2.0'
+    assert metadata['architecture'] == 'EfficientNet-B0' and len(metadata['classes']) == 17
+    assert metadata['preprocessing']['resize_short_edge'] == service.RESIZE_SHORT_EDGE == 256
+    assert metadata['preprocessing']['interpolation'] == 'PIL bicubic'
+    assert metadata['publisher_evaluation']['status'] == 'publisher_reported_and_locally_reproduced'
+    assert metadata['publisher_evaluation']['sample_count'] == 3984
+    assert metadata['metrics']['status'] == 'reproduced_publisher_test_split'
+    assert metadata['metrics']['test_accuracy'] == pytest.approx(0.9706325301204819)
+    assert metadata['metrics']['test_macro_f1'] == pytest.approx(0.945073382044176)
+    evaluation = json.loads((service.BASE/'models'/'disease_evaluation.json').read_text())
+    assert evaluation['candidate']['sample_count'] == metadata['metrics']['sample_count'] == 3984
+    assert evaluation['shared_class_comparison']['replacement']['accuracy'] > evaluation['shared_class_comparison']['existing_model']['accuracy']
+    # The original supplied artifact, checkpoint and its audit metadata remain intact for rollback.
+    original = json.loads((service.BASE/'models'/metadata['rollback']['metadata_file']).read_text())
+    checkpoint = service.BASE/'models'/metadata['rollback']['checkpoint_file']
+    artifact = service.BASE/'models'/metadata['rollback']['artifact_file']
+    assert hashlib.sha256(checkpoint.read_bytes()).hexdigest() == original['checkpoint_sha256']
+    assert hashlib.sha256(artifact.read_bytes()).hexdigest() == original['runtime_artifact_sha256']
+    assert set(original['classes']) <= set(metadata['classes'])
+    assert metadata['classes'][metadata['source_classes'].index('Healthy')] == 'Healthy Rice Leaf'
+    matrix = original['metrics']['supplied_confusion_matrix']
     assert sum(map(sum,matrix['matrix'])) == matrix['sample_count'] == 259
     assert sum(matrix['matrix'][i][i] for i in range(8)) == matrix['correct_count'] == 201
 
@@ -79,7 +99,7 @@ def test_bad_runtime_scores_rejected(monkeypatch):
         def get_inputs(self):
             return [type('Input',(),{'name':'image'})()]
         def run(self,*args):
-            return [np.full((1,8),np.nan,dtype=np.float32)]
+            return [np.full((1,len(service.get_metadata()['classes'])),np.nan,dtype=np.float32)]
     monkeypatch.setattr(service,'load_disease_model',lambda:Session())
     with pytest.raises(RuntimeError,match='invalid scores'):
         service.predict_disease(image_bytes())

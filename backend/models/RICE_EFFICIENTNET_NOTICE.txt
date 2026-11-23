@@ -1,0 +1,9 @@
+Pretrained rice classifier: Huyt/rice-leaf-disease-efficientnet-b0
+Source: https://huggingface.co/Huyt/rice-leaf-disease-efficientnet-b0
+Pinned revision: a12e09fd765eda2b846836a965e951151a9125f7
+Model publisher declares Apache-2.0. License text accompanies this artifact.
+AgriVision modification: exported existing safetensors weights to FP32 ONNX using official timm EfficientNet-B0, without fitting or quantization; aliases retain existing API class names.
+Source-weight SHA256: 33e38196b5726796cdaccfdfa906f8db8524b087b4d5e13d87de7a1a5e118023
+ONNX SHA256: f1cef7b10cdac8a11e8e6e42ff964ea0b82c2bbf89d9f4aacabb624dae46e72d
+Evaluation images: Alam Shihab, Rice Leaf Disease: An Images Dataset, Kaggle version 1; publisher dataset metadata declares MIT. https://www.kaggle.com/datasets/alamshihab075/rice-leaf-disease-an-images-dataset
+Source model training data include UCI rice images. UCI replay performance is not independent validation.

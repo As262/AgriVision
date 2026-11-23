@@ -2,7 +2,7 @@ import React from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import DiseaseDetection from './pages/DiseaseDetection.jsx'
+import DiseaseDetection, { DiseaseModelMetrics } from './pages/DiseaseDetection.jsx'
 import { api } from './lib/api.js'
 
 vi.mock('./lib/api.js', async importOriginal => ({ ...await importOriginal(), api: vi.fn() }))
@@ -229,5 +229,39 @@ describe('rice disease detection', () => {
     expect(screen.getByRole('heading', { name: 'Healthy Rice Leaf' })).toBeInTheDocument()
     expect(screen.getByText('Keep monitoring your healthy rice leaf.')).toBeInTheDocument()
     expect(screen.queryByText(savedPlan.advice.summary)).not.toBeInTheDocument()
+  })
+  it('renders candidate metrics as publisher-reported with their source and provenance', () => {
+    render(<DiseaseModelMetrics metrics={{ best_val_macro_f1: 0.9609, test_accuracy: null, publisher_evaluation: { accuracy: 0.9709, macro_f1: 0.9473, sample_count: 3984, source_url: 'https://example.com/model/evaluation', provenance: 'Evaluation supplied by the model publisher.' }, note: 'Independent testing is pending.' }} />)
+    const evaluation = screen.getByRole('generic', { name: 'Publisher-reported model evaluation' })
+    expect(within(evaluation).getByText('97.09%')).toBeInTheDocument()
+    expect(within(evaluation).getByText('0.947')).toBeInTheDocument()
+    expect(within(evaluation).getByText(/3,984 images/)).toBeInTheDocument()
+    expect(within(evaluation).getByText('These figures are reported by the model publisher, not independently verified here.')).toBeInTheDocument()
+    expect(within(evaluation).getByRole('link', { name: 'View publisher’s evaluation ↗' })).toHaveAttribute('href', 'https://example.com/model/evaluation')
+    expect(screen.getByText('0.961')).toBeInTheDocument()
+    expect(screen.getByText('Independent testing is pending.')).toBeInTheDocument()
+    expect(screen.queryByText('0.804')).not.toBeInTheDocument()
+  })
+  it('distinguishes the locally reproduced publisher test split from external field validation', () => {
+    render(<DiseaseModelMetrics metrics={{ status: 'reproduced_publisher_test_split', test_accuracy: 0.9706325, test_macro_f1: 0.945073, sample_count: 3984, caveat: 'This is one source dataset split, not independent field accuracy.' }} />)
+    const evaluation = screen.getByRole('generic', { name: 'Locally reproduced model evaluation' })
+    expect(within(evaluation).getByText(/publisher’s fixed test split/)).toBeInTheDocument()
+    expect(within(evaluation).getByText('97.06%')).toBeInTheDocument()
+    expect(within(evaluation).getByText('0.945')).toBeInTheDocument()
+    expect(within(evaluation).getByText(/does not establish accuracy on independent field photos/)).toBeInTheDocument()
+    expect(screen.getByText('This is one source dataset split, not independent field accuracy.')).toBeInTheDocument()
+  })
+  it('omits invalid publisher numbers and unsafe evaluation links', () => {
+    render(<DiseaseModelMetrics metrics={{ publisher_evaluation: { accuracy: 0.97, macro_f1: NaN, sample_count: -1, source_url: 'javascript:alert(1)' } }} />)
+    expect(screen.getByText('97.00%')).toBeInTheDocument()
+    expect(screen.queryByRole('link')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Publisher-reported macro F1/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/-1 images/)).not.toBeInTheDocument()
+  })
+  it('uses the active metadata classes without assuming a particular class count', async () => {
+    api.mockImplementationOnce(async () => ({ ...metadata, classes: ['Brown Spot', 'Healthy Rice Leaf', 'Newly Supported Class'], metrics: { note: 'Candidate evaluation is pending.' } }))
+    render(<DiseaseDetection />)
+    expect(await screen.findByText('Supported classes: Brown Spot, Healthy Rice Leaf, Newly Supported Class')).toBeInTheDocument()
+    expect(screen.getByText('Candidate evaluation is pending.')).toBeInTheDocument()
   })
 })

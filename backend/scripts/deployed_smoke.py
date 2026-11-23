@@ -7,6 +7,7 @@ Synthetic images verify integration, never model accuracy. Real Google consent i
 Only health/readiness GETs are retried. Secrets, tokens, emails and record IDs are never reported.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from io import BytesIO
 import json
@@ -38,7 +39,10 @@ def require(condition, message):
         raise SmokeFailure(message)
 
 def public_url(value, api=False):
-    parsed = urlsplit(value)
+    try:
+        parsed = urlsplit(value)
+    except ValueError:
+        raise SmokeFailure('Use valid public HTTPS URLs.') from None
     if (parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password
             or parsed.query or parsed.fragment or any(char.isspace() for char in value)):
         raise SmokeFailure('Use public HTTPS URLs without credentials, queries or fragments.')
@@ -119,12 +123,15 @@ class Remote:
                 require(remaining > 0, 'Remote health/readiness did not pass within the 60-second cold-start budget.')
                 try:
                     response = self.session.request('GET', self.api_url + path,
-                        timeout=(min(5, remaining), min(10, remaining)), allow_redirects=False)
+                        timeout=(min(3, remaining / 3), min(10, 2 * remaining / 3)), allow_redirects=False, stream=True)
                 except requests.RequestException:
                     response = None
-                if response is not None and response.status_code == 200:
+                status = response.status_code if response is not None else None
+                if response is not None:
+                    response.close()
+                if status == 200:
                     break
-                if response is not None and response.status_code not in (408, 425, 429, 500, 502, 503, 504):
+                if status is not None and status not in (408, 425, 429, 500, 502, 503, 504):
                     raise SmokeFailure('Remote health/readiness returned a non-retryable HTTP status.')
                 remaining = deadline - time.monotonic()
                 require(remaining > 0, 'Remote health/readiness did not pass within the 60-second cold-start budget.')
@@ -153,13 +160,14 @@ def verify_advice(plan, prediction_id):
             'Guidance uncertainty cautions are missing.')
     valid_id(plan.get('id'))
 
-def synthetic_image(fmt):
+def synthetic_image(fmt, large=False):
     from PIL import Image
     output = BytesIO()
-    Image.new('RGB', (321, 245), (48, 122, 65)).save(output, format=fmt)
+    Image.new('RGB', (4000, 3000) if large else (321, 245), (48, 122, 65)).save(output, format=fmt)
     return output.getvalue()
 
-def run(api_url, frontend_origin, *, no_groq=False, no_disease=False, artifact=None, config=None, session=None):
+def run(api_url, frontend_origin, *, no_groq=False, no_disease=False, artifact=None, config=None, session=None,
+        probe_session_factory=None):
     api_url = public_url(api_url, api=True)
     frontend_origin = public_url(frontend_origin)
     artifact = Path(artifact) if artifact else ROOT / 'tmp' / 'deployed-smoke.json'
@@ -168,6 +176,7 @@ def run(api_url, frontend_origin, *, no_groq=False, no_disease=False, artifact=N
               'skipped': [], 'manual_checks': ['Real Google account sign-in and consent', 'Render memory telemetry under sustained concurrent traffic'],
               'note': 'Synthetic disease images verify integration only, not model accuracy.'}
     accounts = []
+    credentials = {}
     marker = uuid4().hex
     client = None
     http = session or requests.Session()
@@ -217,6 +226,7 @@ def run(api_url, frontend_origin, *, no_groq=False, no_disease=False, artifact=N
             me = remote.json('GET', '/auth/me', token=token)
             require(me.get('id') == account['id'] and me.get('role') == role, 'Remote profile identity does not match its session.')
             passed(role + '_register_login_profile')
+            credentials[role] = (account['email'], password)
             return token
         farmer = create_account('farmer')
         first = remote.json('POST', '/predictions', expected=201, token=farmer, json=FEATURES)
@@ -234,7 +244,7 @@ def run(api_url, frontend_origin, *, no_groq=False, no_disease=False, artifact=N
                     'The deployed disease metadata does not identify the original FP32 model.')
             for fmt, mime in (('PNG', 'image/png'), ('JPEG', 'image/jpeg'), ('WEBP', 'image/webp')):
                 prediction = remote.json('POST', '/disease/predictions', expected=201, token=farmer,
-                    files={'file': ('synthetic-smoke.' + fmt.lower(), synthetic_image(fmt), mime)})
+                    files={'file': ('synthetic-smoke.' + fmt.lower(), synthetic_image(fmt, large=fmt == 'JPEG'), mime)})
                 identifier = valid_id(prediction.get('id'))
                 disease_id = disease_id or identifier
                 score = prediction.get('confidence')
@@ -246,6 +256,20 @@ def run(api_url, frontend_origin, *, no_groq=False, no_disease=False, artifact=N
             require(history.get('total') == 3 and disease_id in [item.get('id') for item in history.get('items', [])],
                     'Private disease history did not persist the temporary classifications.')
             passed('private_disease_history')
+            passed('twelve_megapixel_jpeg_after_model_warmup')
+            def login_probe(_):
+                # Separate sessions avoid sharing mutable requests Session state between threads.
+                probe_http = (probe_session_factory or requests.Session)()
+                try:
+                    email, password = credentials['farmer']
+                    signed_in = Remote(api_url, probe_http).json('POST', '/auth/login', json={'email': email, 'password': password})
+                    token_from_session(signed_in)
+                    require(signed_in.get('user', {}).get('id') == accounts[0]['id'], 'Concurrent sign-in returned an unexpected account.')
+                finally:
+                    probe_http.close()
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                list(pool.map(login_probe, range(2)))
+            passed('two_concurrent_logins_after_both_models_loaded')
         after = remote.json('POST', '/predictions', expected=201, token=farmer, json=FEATURES)
         require(after.get('yield_tpha') == value, 'Yield predictions changed after disease runtime use.')
         history = remote.json('GET', '/predictions', token=farmer)

@@ -119,17 +119,17 @@ def payload(fmt, mode, size, seed=37):
 
 
 def original_tensor(image_bytes):
-    """Frozen pre-fix PIL pipeline: always materialize a separate full RGB copy.
+    """Frozen publisher canonical PIL pipeline, retaining a separate full RGB copy.
 
-    This is the earlier Resize(232)/CenterCrop(224)/ToTensor/Normalize behavior;
+    This is timm Resize(256, bicubic)/CenterCrop(224)/ToTensor/Normalize behavior;
     it deliberately does not call any production preprocessing helper.
     """
     with Image.open(BytesIO(image_bytes)) as source:
         image = source.convert('RGB')
     width, height = image.size
-    dimensions = (232, int(232 * height / width)) if width <= height else (int(232 * width / height), 232)
+    dimensions = (256, int(256 * height / width)) if width <= height else (int(256 * width / height), 256)
     if image.size != dimensions:
-        resized = image.resize(dimensions, Image.Resampling.BILINEAR)
+        resized = image.resize(dimensions, Image.Resampling.BICUBIC)
         image.close()
         image = resized
     left = round((image.width - 224) / 2)
@@ -144,7 +144,7 @@ def original_tensor(image_bytes):
 @pytest.mark.parametrize('fmt,mode,size', [
     ('JPEG', 'RGB', (321, 245)), ('JPEG', 'RGB', (245, 321)),
     ('JPEG', 'RGB', (4000, 3000)),
-    ('PNG', 'RGB', (232, 232)), ('PNG', 'RGB', (224, 224)), ('PNG', 'RGB', (321, 245)),
+    ('PNG', 'RGB', (256, 256)), ('PNG', 'RGB', (224, 224)), ('PNG', 'RGB', (321, 245)),
     ('PNG', 'RGBA', (245, 321)), ('PNG', 'RGBA', (400, 232)),
     ('PNG', 'L', (321, 245)), ('PNG', 'L', (231, 307)),
     ('WEBP', 'RGB', (321, 245)), ('WEBP', 'RGB', (245, 321)), ('WEBP', 'RGBA', (321, 245)),

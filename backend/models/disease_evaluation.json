@@ -1,0 +1,482 @@
+{
+  "model": "Rice leaf disease detection",
+  "architecture": "EfficientNet-B0",
+  "version": "rice-efficientnet-b0-fp32-f1cef7b10cda",
+  "source_repository": "https://huggingface.co/Huyt/rice-leaf-disease-efficientnet-b0",
+  "source_revision": "a12e09fd765eda2b846836a965e951151a9125f7",
+  "runtime_artifact_sha256": "f1cef7b10cdac8a11e8e6e42ff964ea0b82c2bbf89d9f4aacabb624dae46e72d",
+  "dataset": "alamshihab075/rice-leaf-disease-an-images-dataset",
+  "dataset_version": 1,
+  "dataset_license": "MIT (publisher dataset metadata)",
+  "partition": "publisher fixed test split; original downloaded images; never used for candidate selection or tuning",
+  "split_manifest_sha256": "54c9b726eb05a0d6733fffdb70672e5da98f5fb076e0b8a2fb9fe5b14e2dbb81",
+  "download_manifest_sha256": "b4e84d5aa5f32c15674748fa03caf47169dd5bfadc9e59aaf3ca4c37ecbaaf38",
+  "split_sizes": {
+    "train": 18601,
+    "validation": 3984,
+    "test": 3984
+  },
+  "train_validation_test_group_overlap": 0,
+  "preprocessing": "RGB; resize shortest edge to 256 using PIL bicubic; center crop 224; ImageNet mean/std; NCHW float32",
+  "candidate": {
+    "sample_count": 3984,
+    "correct": 3867,
+    "accuracy": 0.9706325301204819,
+    "accuracy_wilson95": [
+      0.9649193812088137,
+      0.9754389319197718
+    ],
+    "macro_f1": 0.945073382044176,
+    "per_class": {
+      "Bacterial Blight": {
+        "support": 579,
+        "recall": 0.9844559585492227,
+        "f1": 0.9827586206896551
+      },
+      "Bacterial Streak": {
+        "support": 15,
+        "recall": 0.8666666666666667,
+        "f1": 0.8387096774193549
+      },
+      "Bakanae": {
+        "support": 15,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Brown Spot": {
+        "support": 632,
+        "recall": 0.9731012658227848,
+        "f1": 0.9746434231378764
+      },
+      "False Smut": {
+        "support": 15,
+        "recall": 0.9333333333333333,
+        "f1": 0.9655172413793104
+      },
+      "Grassy Stunt Virus": {
+        "support": 15,
+        "recall": 0.9333333333333333,
+        "f1": 0.9333333333333333
+      },
+      "Healthy": {
+        "support": 442,
+        "recall": 0.9389140271493213,
+        "f1": 0.9485714285714286
+      },
+      "Hispa": {
+        "support": 333,
+        "recall": 0.9279279279279279,
+        "f1": 0.9210134128166915
+      },
+      "Leaf Blast": {
+        "support": 513,
+        "recall": 0.9688109161793372,
+        "f1": 0.9548511047070125
+      },
+      "Leaf Scald": {
+        "support": 385,
+        "recall": 0.9896103896103896,
+        "f1": 0.9896103896103896
+      },
+      "Narrow Brown Spot": {
+        "support": 269,
+        "recall": 0.9888475836431226,
+        "f1": 0.987012987012987
+      },
+      "Neck Blast": {
+        "support": 150,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Ragged Stunt Virus": {
+        "support": 15,
+        "recall": 0.8666666666666667,
+        "f1": 0.896551724137931
+      },
+      "Sheath Blight": {
+        "support": 93,
+        "recall": 0.956989247311828,
+        "f1": 0.978021978021978
+      },
+      "Sheath Rot": {
+        "support": 15,
+        "recall": 0.5333333333333333,
+        "f1": 0.6956521739130435
+      },
+      "Stem Rot": {
+        "support": 15,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Tungro": {
+        "support": 483,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        570,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        13,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        615,
+        0,
+        0,
+        4,
+        1,
+        9,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        415,
+        18,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        12,
+        309,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        2,
+        10,
+        497,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        381,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        266,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        150,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        13,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        89,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        483
+      ]
+    ]
+  },
+  "shared_class_comparison": {
+    "classes": [
+      "Bacterial Blight",
+      "Brown Spot",
+      "Healthy",
+      "Hispa",
+      "Leaf Blast",
+      "Leaf Scald",
+      "Narrow Brown Spot",
+      "Sheath Blight"
+    ],
+    "sample_count": 3246,
+    "replacement": {
+      "correct": 3142,
+      "accuracy": 0.9679605668515096,
+      "accuracy_wilson95": [
+        0.9613274293275935,
+        0.9734873628764327
+      ],
+      "macro_f1": 0.9684771229916403
+    },
+    "existing_model": {
+      "correct": 1450,
+      "accuracy": 0.4467036352433765,
+      "accuracy_wilson95": [
+        0.4296737038073768,
+        0.46385956870658196
+      ],
+      "macro_f1": 0.4167738097892598
+    },
+    "note": "Both models evaluated on the exact same held-out images for these eight labels; candidate predictions into any other label count as incorrect."
+  },
+  "limitations": [
+    "This reproduces a publisher-defined held-out partition, not independent external field validation.",
+    "Publisher evaluated separately cached 256px JPEGs; this test uses original downloaded bytes with canonical inference transforms.",
+    "Train/test group disjointness is checked against the publisher manifest; raw training hashes are not published.",
+    "The 15-image support classes have uncertain per-class estimates.",
+    "This is one source dataset, not independent field validation."
+  ]
+}
