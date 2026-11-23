@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
+import ThemeToggle from '../components/ThemeToggle.jsx'
 export default function Login() {
   const { user, authenticate, loading } = useAuth()
   const [register, setRegister] = useState(false)
@@ -33,7 +34,7 @@ export default function Login() {
     try { await authenticate(register ? '/auth/register' : '/auth/login', register ? form : { email: form.email, password: form.password }) } catch (e) { setError(e.message) } finally { setBusy(false) }
   }
   function update(e) { setForm({ ...form, [e.target.name]: e.target.value }) }
-  return <div className="login-layout"><section className="login-story"><div className="brand light"><span className="brand-mark">a</span>AgriVision</div><div><span className="eyebrow">GROW WITH GREATER CLARITY</span><h1>Better inputs.<br />Informed harvests.</h1><p>Turn crop, soil and climate information into practical yield estimates. Keep your planning in one simple workspace.</p><div className="story-line" /><span className="muted-light">Built for farmers and curious citizens.</span></div><span className="muted-light">Agriculture, informed.</span></section><section className="login-form-wrap"><div className="login-form"><span className="eyebrow">WELCOME TO AGRIVISION</span><h2>{register ? 'Create your account' : 'Good to see you again'}</h2><p className="muted">{register ? 'Choose your workspace and start planning.' : 'Log in to continue to your workspace.'}</p><form onSubmit={submit}>
+  return <div className="login-layout"><section className="login-story"><div className="brand light"><span className="brand-mark">a</span>AgriVision</div><div><span className="eyebrow">GROW WITH GREATER CLARITY</span><h1>Better inputs.<br />Informed harvests.</h1><p>Turn crop, soil and climate information into practical yield estimates. Keep your planning in one simple workspace.</p><div className="story-line" /><span className="muted-light">Built for farmers and curious citizens.</span></div><span className="muted-light">Agriculture, informed.</span></section><section className="login-form-wrap"><div className="login-theme"><ThemeToggle /></div><div className="login-form"><span className="eyebrow">WELCOME TO AGRIVISION</span><h2>{register ? 'Create your account' : 'Good to see you again'}</h2><p className="muted">{register ? 'Choose your workspace and start planning.' : 'Log in to continue to your workspace.'}</p><form onSubmit={submit}>
     {register && <label>Full name<input name="name" autoComplete="name" required minLength={2} maxLength={80} value={form.name} onChange={update} /></label>}
     <label>Email address<input name="email" type="email" autoComplete="email" required value={form.email} onChange={update} /></label>
     <label>Password<input name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} required minLength={register ? 8 : 1} maxLength={128} value={form.password} onChange={update} /></label>

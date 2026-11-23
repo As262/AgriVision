@@ -75,6 +75,9 @@ def get_db():
         db.users.create_index('email', unique=True)
         db.users.create_index('google_sub', unique=True, sparse=True)
         db.predictions.create_index([('user_id', 1), ('created_at', -1)])
+        db.recommendations.create_index([('user_id', 1), ('prediction_id', 1), ('created_at', -1)])
+        db.recommendation_requests.create_index([('user_id', 1), ('created_at', -1)])
+        db.recommendation_requests.create_index('created_at', expireAfterSeconds=172800)
         return db
     except PyMongoError:
         raise HTTPException(503, 'Database is unavailable. Please try again shortly.')
@@ -256,6 +259,11 @@ def predict(data: dict, user=Depends(current_user), db=Depends(get_db)):
     record['_id'] = db.predictions.insert_one(record).inserted_id
     return public_prediction(record)
 
+@app.get('/api/predictions/{prediction_id}')
+def get_prediction(prediction_id: str, user=Depends(current_user), db=Depends(get_db)):
+    from .recommendations import owned_prediction
+    return public_prediction(owned_prediction(db, str(user['_id']), prediction_id))
+
 @app.get('/api/admin/overview')
 def admin_overview(user=Depends(admin_user), db=Depends(get_db)):
     roles = {role: db.users.count_documents({'role': role}) for role in ('admin', 'farmer', 'citizen')}
@@ -279,3 +287,6 @@ def admin_users(limit: int = Query(50, ge=1, le=100), skip: int = Query(0, ge=0)
                 user=Depends(admin_user), db=Depends(get_db)):
     return {'items': [public_user(u) for u in db.users.find().sort('created_at', -1).skip(skip).limit(limit)],
             'total': db.users.count_documents({})}
+
+from .recommendations import build_router
+app.include_router(build_router(current_user, get_db))

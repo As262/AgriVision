@@ -8,6 +8,8 @@ import Settings from './pages/Settings.jsx'
 import Login from './pages/Login.jsx'
 import Admin from './pages/Admin.jsx'
 import Weather from './pages/Weather.jsx'
+import Recommendations from './pages/Recommendations.jsx'
+import { ThemeProvider } from './context/ThemeContext.jsx'
 function Protected({ admin = false, children }) {
   const { user, loading } = useAuth()
   if (loading) return <div className="center-screen" role="status">Opening your workspace…</div>
@@ -16,7 +18,7 @@ function Protected({ admin = false, children }) {
   return children
 }
 export default function App() {
-  return <AuthProvider><Routes>
+  return <ThemeProvider><AuthProvider><Routes>
     <Route path="/login" element={<Login />} />
     <Route element={<Protected><AppShell /></Protected>}>
       <Route path="/" element={<Dashboard />} />
@@ -24,8 +26,9 @@ export default function App() {
       <Route path="/history" element={<History />} />
       <Route path="/settings" element={<Settings />} />
       <Route path="/weather" element={<Weather />} />
+      <Route path="/recommendations" element={<Recommendations />} />
       <Route path="/admin" element={<Protected admin><Admin /></Protected>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Route>
-  </Routes></AuthProvider>
+  </Routes></AuthProvider></ThemeProvider>
 }

@@ -51,7 +51,15 @@ Optional live Atlas smoke test (creates and removes only its own uniquely named 
 
 API tests override persistence with an explicit test-only Mongo fake. They cover authentication, Google token verification, role restrictions, private history, admin views, input validation, weather failures and real pretrained-model integration. Model tests compare predictions with the original pipeline. GitHub Actions repeats tests/builds for pushes and pull requests.
 
-Verified locally: 53 backend tests, 13 frontend component tests, production build, clean-install lockfile check and zero npm audit findings. Browser checks exercised real-model prediction, history after refresh, profile changes, profit calculation, live weather, administrator visibility, citizen history isolation and mobile navigation. A separate live Atlas smoke test passed with temporary records removed. Real Google account consent and deployed Render/Vercel behavior remain manual checks.
+Verified locally: 91 backend tests, 21 frontend component tests, production build and zero npm audit findings. Browser checks exercised real-model prediction, Groq recommendation generation and saved history after refresh, light/dark theme persistence, profile changes, profit calculation, live weather, administrator visibility, citizen history isolation and mobile navigation. A separate live Atlas/Groq smoke test passed with temporary records removed. Real Google account consent and deployed Render/Vercel behavior remain manual checks.
+
+## Appearance and field recommendations
+
+Use the theme switch in the workspace header or login page to choose light or dark mode. The initial theme follows the system preference, then your choice is saved in this browser and synchronized across tabs. Both themes cover forms, tables, notifications, weather, administration and recommendations.
+
+Open **Recommendations** in the sidebar, or choose **Get recommendations** after saving a yield prediction. Select a saved prediction, optionally describe your farming goal, and request an action plan. Existing plans load without a provider call. The field snapshot, priorities, practical steps and cautions stay together; recent plans can be reopened. A live Groq call is made only when you press the generation button. Your field inputs and goal go to Groq; account identity is excluded from the structured payload. Avoid putting personal information in the optional goal.
+
+To exercise the complete recommendation flow against your configured Atlas and Groq services, run `python -m backend.scripts.smoke_live --recommendations`. This makes one generation request, verifies the cached response and private history, then removes only its own temporary records.
 
 ## Model performance and memory
 
@@ -79,8 +87,18 @@ Render Blueprint: https://dashboard.render.com/blueprint/new?repo=https://github
 
 References: [Render free services](https://render.com/docs/free), [Render compute plans](https://render.com/docs/compute-plans), [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite), [Open-Meteo forecast API](https://open-meteo.com/en/docs).
 
+## Groq farmer planning advice
+
+Set `GROQ_API_KEY` only in `backend/.env` locally or the Render service's environment. Create a key in the [Groq console](https://console.groq.com/keys); never place it in a frontend `VITE_` variable, browser code, or Git. `GROQ_MODEL` defaults to `openai/gpt-oss-20b`, a hosted model supporting [strict structured outputs](https://console.groq.com/docs/structured-outputs). No generative model is downloaded into the 512 MB API process, and the existing yield model is not retrained.
+
+After saving a prediction, an authenticated user can request `POST /api/recommendations` with `{ "prediction_id": "...", "goal": "Optional farm planning question" }`. The API reads that user's saved prediction and sends only its validated agronomic inputs, estimated yield and optional goal to Groq. It does not send account identity, passwords, database IDs or history. Results are schema-validated, saved privately in MongoDB, and available through paginated `GET /api/recommendations?prediction_id=...&limit=20&skip=0`. `GET /api/predictions/{id}` also enforces ownership.
+
+Identical user/prediction/goal/model requests reuse a saved result for 24 hours, without spending generation quota. New attempts, including upstream failures, are limited to three per user per minute and `GROQ_DAILY_LIMIT=10` per user per UTC day (configurable from 1 to 100). Persistent attempt counters prevent retry storms after restarts; there are no automatic provider retries. Missing configuration, provider rate limits, timeouts and invalid responses produce clear errors, never fabricated advice. Cached plans and history remain accessible when the key is absent. Account-wide Groq quotas still apply across all users. Groq's [free-plan limits](https://console.groq.com/docs/rate-limits) depend on the account/model and can change; this application cannot guarantee a permanently free allowance.
+
+The suggestions are AI-generated planning checks, not a disease diagnosis, learned fertilizer model or guaranteed yield improvement. Prompts prohibit exact fertilizer/pesticide/irrigation dosages, invented sources and numeric yield gains. The API rejects malformed/oversized output, replaces detected dosage/rate instructions and unsupported model explanations with verification guidance, and always includes the uncertainty caveat. Nutrient units are unknown and yield units are inferred, so local soil testing and qualified field advice remain necessary. Format validation and conservative content checks do not establish factual correctness. Tests mock Groq and use test-only Mongo; live advice requires your configured key and provider access.
+
 ## Scope and remaining model requirements
 
-Implemented: password and Google sign-in integration, profiles, farmer/citizen/admin roles, yield inference, private history, platform administration, diagnostic model metrics, seven-day weather and transparent planning alerts, plus local revenue/cost estimates.
+Implemented: password and Google sign-in integration, profiles, farmer/citizen/admin roles, yield inference, private history, platform administration, diagnostic model metrics, seven-day weather and transparent planning alerts, local revenue/cost estimates, Groq field recommendations, and persistent light/dark themes.
 
-No disease classifier was supplied. Disease recognition, severity, disease-specific treatment, learned fertilizer advice, explainability, AI chat and verified confidence intervals are not implemented. The broader overview's training workflow is not executed. Password reset/email delivery needs a mail provider and a separate verified reset flow. These capabilities must not be represented as functioning models in the UI.
+No disease classifier was supplied. Disease recognition, severity, disease-specific treatment, learned fertilizer advice, explainability, general AI chat and verified confidence intervals are not implemented. Groq planning suggestions are a separate hosted language-model feature. The broader overview's training workflow is not executed. Password reset/email delivery needs a mail provider and a separate verified reset flow. These capabilities must not be represented as functioning models in the UI.

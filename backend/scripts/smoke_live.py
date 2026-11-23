@@ -4,13 +4,14 @@ Run from repo root: python -m backend.scripts.smoke_live
 Never reads or modifies existing accounts. Google consent is a separate manual check.
 """
 import secrets
+import argparse
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
 from backend.main import app, get_db
 
 
-def run():
+def run(include_recommendations=False):
     db = get_db()
     marker = uuid4().hex
     email = f'agrivision-smoke-{marker}@example.com'
@@ -38,6 +39,18 @@ def run():
             assert result.status_code == 201, 'Prediction failed'
             history = api.get('/api/predictions', headers=headers).json()
             assert history['total'] == 1 and history['items'][0]['id'] == result.json()['id']
+            if include_recommendations:
+                advice = api.post('/api/recommendations', json={'prediction_id': result.json()['id'],
+                                 'goal': 'Suggest low-cost field checks to improve water use.'}, headers=headers)
+                assert advice.status_code == 200, 'Recommendation generation failed'
+                assert 1 <= len(advice.json()['advice']['actions']) <= 4
+                repeated = api.post('/api/recommendations', json={'prediction_id': result.json()['id'],
+                                   'goal': 'Suggest low-cost field checks to improve water use.'}, headers=headers)
+                assert repeated.status_code == 200 and repeated.json()['cached'] is True
+                assert repeated.json()['id'] == advice.json()['id']
+                saved = api.get('/api/recommendations?prediction_id=' + result.json()['id'], headers=headers)
+                assert saved.status_code == 200 and saved.json()['total'] == 1
+                print('Live Groq generation, Atlas recommendation history and quota-saving cache passed.')
             updated = api.patch('/api/auth/me', json={'name': 'Temporary integration updated'}, headers=headers)
             assert updated.status_code == 200 and updated.json()['name'] == 'Temporary integration updated'
             # Role is read from MongoDB on every request, never trusted from the browser.
@@ -49,10 +62,14 @@ def run():
     finally:
         # Exact unique email plus captured IDs only; never clear a collection.
         for identifier in created_ids:
+            db.recommendations.delete_many({'user_id': str(identifier)})
+            db.recommendation_requests.delete_many({'user_id': str(identifier)})
             db.predictions.delete_many({'user_id': str(identifier)})
             db.users.delete_one({'_id': identifier, 'email': email})
         print('Temporary smoke records removed.')
 
 
 if __name__ == '__main__':
-    run()
+    parser = argparse.ArgumentParser(description='Temporary-account live Atlas smoke check')
+    parser.add_argument('--recommendations', action='store_true', help='Also call Groq once and verify saved recommendations/cache')
+    run(parser.parse_args().recommendations)

@@ -19,6 +19,12 @@ services:
         sync: false
       - key: FRONTEND_URL
         sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_DAILY_LIMIT
+        value: "10"
       - key: OMP_NUM_THREADS
         value: "1"
       - key: OPENBLAS_NUM_THREADS
