@@ -1,33 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import ThemeToggle from '../components/ThemeToggle.jsx'
+import GoogleSignInButton from '../components/GoogleSignInButton.jsx'
 export default function Login() {
   const { user, authenticate, loading } = useAuth()
   const [register, setRegister] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', password: '', role: 'farmer' })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const googleButton = useRef(null)
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
-  useEffect(() => {
-    if (!clientId) return
-    let active = true
-    function initialize() {
-      if (!active || !googleButton.current || !window.google) return
-      window.google.accounts.id.initialize({ client_id: clientId, callback: async ({ credential }) => {
-        setBusy(true); setError('')
-        try { await authenticate('/auth/google', { credential, role: form.role }) } catch (e) { setError(e.message) } finally { setBusy(false) }
-      } })
-      window.google.accounts.id.renderButton(googleButton.current, { theme: 'outline', size: 'large', text: 'continue_with', width: 280 })
-    }
-    let script = document.getElementById('google-identity')
-    if (!script) { script = document.createElement('script'); script.id = 'google-identity'; script.src = 'https://accounts.google.com/gsi/client'; script.async = true; document.head.appendChild(script) }
-    script.addEventListener('load', initialize); initialize()
-    const onError = () => active && setError('Google sign-in could not load. You can use email and password, or try again later.')
-    script.addEventListener('error', onError)
-    return () => { active = false; script.removeEventListener('load', initialize); script.removeEventListener('error', onError) }
-  }, [clientId, form.role, authenticate])
+  async function googleSignIn(credential) {
+    setBusy(true); setError('')
+    try { await authenticate('/auth/google', { credential, role: form.role }) } finally { setBusy(false) }
+  }
   if (!loading && user) return <Navigate to={user.role === 'admin' ? '/admin' : '/'} replace />
   async function submit(event) {
     event.preventDefault(); setBusy(true); setError('')
@@ -41,6 +27,6 @@ export default function Login() {
     <label>{register ? 'I am joining as a' : 'For a new Google account, join as a'}<select name="role" value={form.role} onChange={update}><option value="farmer">Farmer</option><option value="citizen">Citizen</option></select></label>
     {error && <div role="alert" className="notice error">{error}</div>}
     <button className="primary full" disabled={busy || loading}>{busy ? 'Please wait…' : register ? 'Create account' : 'Log in'}</button>
-  </form><div className="login-divider">or</div>{clientId ? <div className={busy ? 'google-button busy' : 'google-button'} ref={googleButton} /> : <p className="muted small">Google sign-in will be available once the deployment is configured.</p>}<p className="login-switch">{register ? 'Already have an account?' : 'New to AgriVision?'} <button className="text-button" onClick={() => { setRegister(!register); setError('') }}>{register ? 'Log in' : 'Create account'}</button></p><p className="muted small">Administrators use the same secure login. Admin access is assigned by the service owner.</p></div></section></div>
+  </form><div className="login-divider">or</div>{clientId ? <GoogleSignInButton onCredential={googleSignIn} disabled={busy || loading} /> : <p className="muted small">Google sign-in will be available once the deployment is configured.</p>}<p className="login-switch">{register ? 'Already have an account?' : 'New to AgriVision?'} <button className="text-button" onClick={() => { setRegister(!register); setError('') }}>{register ? 'Log in' : 'Create account'}</button></p><p className="muted small">Administrators use the same secure login. Admin access is assigned by the service owner.</p></div></section></div>
 }
 
