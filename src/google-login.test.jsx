@@ -22,8 +22,20 @@ beforeEach(() => {
     return { ok: true, json: async () => data }
   })
 })
-afterEach(() => { delete window.google; vi.unstubAllEnvs(); vi.restoreAllMocks() })
+afterEach(() => { window.history.replaceState(null, '', '/'); delete window.google; vi.unstubAllEnvs(); vi.restoreAllMocks() })
 function mount() { render(<MemoryRouter initialEntries={['/login']}><App /></MemoryRouter>) }
+
+it('consumes a full-page Google return once under StrictMode, scrubs the fragment and opens admin', async () => {
+  const state = 's'.repeat(64), nonce = 'n'.repeat(64)
+  const credential = 'header.' + btoa(JSON.stringify({ nonce })) + '.signature'
+  sessionStorage.setItem('agrivision-google-redirect', JSON.stringify({ state, nonce, role: 'farmer', created: Date.now() }))
+  window.history.replaceState(null, '', '/login#' + new URLSearchParams({ id_token: credential, state }))
+  render(<React.StrictMode><MemoryRouter initialEntries={['/login']}><App /></MemoryRouter></React.StrictMode>)
+  await screen.findByRole('heading', { name: 'Platform overview' })
+  expect(window.location.hash).toBe('')
+  expect(requests.filter(r => r.path === '/api/auth/google')).toHaveLength(1)
+  expect(sessionStorage.getItem('agrivision-google-redirect')).toBeNull()
+})
 
 it('Google credential callback posts the current join role and opens the server-authorized admin panel', async () => {
   mount()

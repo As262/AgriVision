@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import ThemeToggle from '../components/ThemeToggle.jsx'
 import GoogleSignInButton from '../components/GoogleSignInButton.jsx'
+import { createGoogleRedirect, consumeGoogleRedirect } from '../lib/googleRedirect.js'
 export default function Login() {
   const { user, authenticate, loading } = useAuth()
   const [register, setRegister] = useState(false)
@@ -10,6 +11,26 @@ export default function Login() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
+  const redirectChecked = useRef(false)
+  useEffect(() => {
+    if (redirectChecked.current) return
+    redirectChecked.current = true
+    const hash = window.location.hash
+    if (!new URLSearchParams(hash.slice(1)).has('id_token') && !new URLSearchParams(hash.slice(1)).has('error')) return
+    // Remove the credential from browser history before doing any network work.
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    try {
+      const result = consumeGoogleRedirect(hash)
+      if (!result) return
+      setBusy(true); setError('')
+      authenticate('/auth/google', result).catch(e => setError(e.message)).finally(() => setBusy(false))
+    } catch (e) { setError(e.message) }
+  }, [authenticate])
+  function fullPageGoogle() {
+    setError('')
+    try { window.location.assign(createGoogleRedirect(clientId, form.role)) }
+    catch { setError('Full-page sign-in needs browser session storage. Allow storage for this site, or use the Google button below.') }
+  }
   async function googleSignIn(credential) {
     setBusy(true); setError('')
     try { await authenticate('/auth/google', { credential, role: form.role }) } finally { setBusy(false) }
@@ -27,6 +48,6 @@ export default function Login() {
     <label>{register ? 'I am joining as a' : 'For a new Google account, join as a'}<select name="role" value={form.role} onChange={update}><option value="farmer">Farmer</option><option value="citizen">Citizen</option></select></label>
     {error && <div role="alert" className="notice error">{error}</div>}
     <button className="primary full" disabled={busy || loading}>{busy ? 'Please wait…' : register ? 'Create account' : 'Log in'}</button>
-  </form><div className="login-divider">or</div>{clientId ? <GoogleSignInButton onCredential={googleSignIn} disabled={busy || loading} /> : <p className="muted small">Google sign-in will be available once the deployment is configured.</p>}<p className="login-switch">{register ? 'Already have an account?' : 'New to AgriVision?'} <button className="text-button" onClick={() => { setRegister(!register); setError('') }}>{register ? 'Log in' : 'Create account'}</button></p><p className="muted small">Administrators use the same secure login. Admin access is assigned by the service owner.</p></div></section></div>
+  </form><div className="login-divider">or</div>{clientId ? <><button type="button" className="secondary full" disabled={busy || loading} onClick={fullPageGoogle}>Continue with Google (full page)</button><p className="muted small">Leave this page to sign in, then return automatically. No popup required.</p><GoogleSignInButton onCredential={googleSignIn} disabled={busy || loading} /></> : <p className="muted small">Google sign-in will be available once the deployment is configured.</p>}<p className="login-switch">{register ? 'Already have an account?' : 'New to AgriVision?'} <button className="text-button" onClick={() => { setRegister(!register); setError('') }}>{register ? 'Log in' : 'Create account'}</button></p><p className="muted small">Administrators use the same secure login. Admin access is assigned by the service owner.</p></div></section></div>
 }
 

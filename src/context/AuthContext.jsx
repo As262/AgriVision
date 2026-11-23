@@ -28,8 +28,12 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
   const version = useRef(0)
+  const interaction = useRef(false)
   const bootstrap = useRef(null)
   useEffect(() => {
+    // A redirect callback in a child effect may start sign-in before this
+    // provider's mount effect. Never supersede that sign-in with bootstrap.
+    if (interaction.current) return
     const generation = ++version.current
     const controller = new AbortController()
     bootstrap.current = controller
@@ -46,6 +50,7 @@ export function AuthProvider({ children }) {
     return () => { active = false; controller.abort() }
   }, [])
   const authenticate = useCallback(async (path, payload) => {
+    interaction.current = true
     const generation = ++version.current
     bootstrap.current?.abort()
     try {
@@ -63,6 +68,7 @@ export function AuthProvider({ children }) {
     } finally { if (version.current === generation) setLoading(false) }
   }, [])
   function logout() {
+    interaction.current = true
     version.current++
     bootstrap.current?.abort()
     saveToken(null); setToken(null); setUser(null); setLoading(false)
