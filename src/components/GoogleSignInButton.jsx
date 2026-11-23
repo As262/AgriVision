@@ -97,6 +97,6 @@ export default function GoogleSignInButton({ onCredential, disabled = false }) {
     <div className={`google-button ${blocked ? 'busy' : ''}`} ref={button} aria-disabled={blocked} style={blocked ? { pointerEvents: 'none', opacity: 0.5 } : undefined} />
     {status && <p role="status" className="muted small">{status}</p>}
     {error && <div className="notice error" role="alert">{error}<button type="button" className="text-button" disabled={blocked} onClick={() => setAttempt(value => value + 1)}>Retry Google sign-in</button></div>}
-    <button type="button" className="text-button small" disabled={blocked || loading} onClick={() => { setFedcm(value => !value); setAttempt(value => value + 1) }}>{fedcm ? 'Use popup sign-in' : 'Use browser sign-in'}</button>
+    {error && <button type="button" className="text-button small" disabled={blocked || loading} onClick={() => { setFedcm(value => !value); setAttempt(value => value + 1) }}>{fedcm ? 'Use popup sign-in' : 'Use browser sign-in'}</button>}
   </div>
 }

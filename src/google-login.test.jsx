@@ -25,6 +25,14 @@ beforeEach(() => {
 afterEach(() => { window.history.replaceState(null, '', '/'); delete window.google; vi.unstubAllEnvs(); vi.restoreAllMocks() })
 function mount() { render(<MemoryRouter initialEntries={['/login']}><App /></MemoryRouter>) }
 
+it('shows normal Google sign-in without extra popup or full-page controls', async () => {
+  mount()
+  await waitFor(() => expect(window.google.accounts.id.renderButton).toHaveBeenCalled())
+  expect(window.google.accounts.id.initialize).toHaveBeenCalledWith(expect.objectContaining({ use_fedcm_for_button: true }))
+  expect(screen.queryByRole('button', { name: /full page|Use popup sign-in|Use browser sign-in/i })).not.toBeInTheDocument()
+  expect(screen.queryByText(/Leave this page to sign in/)).not.toBeInTheDocument()
+})
+
 it('consumes a full-page Google return once under StrictMode, scrubs the fragment and opens admin', async () => {
   const state = 's'.repeat(64), nonce = 'n'.repeat(64)
   const credential = 'header.' + btoa(JSON.stringify({ nonce })) + '.signature'

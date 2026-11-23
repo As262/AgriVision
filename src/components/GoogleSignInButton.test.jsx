@@ -21,6 +21,8 @@ describe('Google sign-in SDK integration', () => {
     await ready()
     expect(sdk.initialize).toHaveBeenCalledWith(expect.objectContaining({ client_id: 'test-client.apps.googleusercontent.com', ux_mode: 'popup', use_fedcm_for_button: true, auto_select: false, button_auto_select: false }))
     expect(sdk.renderButton.mock.calls[0][1].click_listener).toBeTypeOf('function')
+    expect(screen.queryByRole('button', { name: /Use (popup|browser) sign-in/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Retry Google sign-in' })).not.toBeInTheDocument()
   })
   it('uses the newest credential callback without resetting GIS on parent rerenders', async () => {
     const first = vi.fn(), latest = vi.fn().mockResolvedValue(undefined)
@@ -48,21 +50,23 @@ describe('Google sign-in SDK integration', () => {
     act(() => { void sdk.initialize.mock.calls[0][0].callback({ credential: 'first' }) })
     await act(async () => sdk.initialize.mock.calls[0][0].callback({ credential: 'duplicate' }))
     expect(callback).toHaveBeenCalledTimes(1)
-    expect(screen.getByRole('button', { name: 'Use popup sign-in' })).toBeDisabled()
+    expect(screen.queryByRole('button', { name: 'Use popup sign-in' })).not.toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('Completing Google sign-in')
     await act(async () => finish())
-    expect(screen.getByRole('button', { name: 'Use popup sign-in' })).toBeEnabled()
+    expect(screen.queryByRole('button', { name: 'Use popup sign-in' })).not.toBeInTheDocument()
   })
   it('switches to the official popup fallback and ignores stale callbacks', async () => {
     const callback = vi.fn()
     await ready(callback)
     const oldCallback = sdk.initialize.mock.calls[0][0].callback
+    await act(async () => oldCallback({}))
     fireEvent.click(screen.getByRole('button', { name: 'Use popup sign-in' }))
     await waitFor(() => expect(sdk.initialize).toHaveBeenCalledTimes(2))
     expect(sdk.initialize.mock.calls[1][0]).toMatchObject({ use_fedcm_for_button: false, ux_mode: 'popup' })
     await act(async () => oldCallback({ credential: 'old-window-token' }))
     expect(callback).not.toHaveBeenCalled()
-    expect(screen.getByRole('button', { name: 'Use browser sign-in' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Use browser sign-in' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
   it('shows progress on the official button click and bounded waiting help', async () => {
     await ready()
@@ -72,6 +76,7 @@ describe('Google sign-in SDK integration', () => {
     act(() => vi.advanceTimersByTime(20000))
     expect(screen.getByRole('alert')).toHaveTextContent('Google has not returned a response yet')
     expect(screen.getByRole('button', { name: 'Retry Google sign-in' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Use popup sign-in' })).toBeEnabled()
   })
   it('cleans the response waiting timer on unmount', async () => {
     const view = await ready()
