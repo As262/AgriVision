@@ -15,6 +15,7 @@ from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from threading import Lock, BoundedSemaphore
+from .runtime_limits import memory_gate
 from typing import Literal
 
 import jwt
@@ -99,14 +100,14 @@ def secret():
 
 def password_hash(password):
     salt = secrets.token_bytes(16)
-    with _hash_slots:
+    with _hash_slots, memory_gate:
         digest = hashlib.scrypt(password.encode(), salt=salt, n=16384, r=8, p=1)
     return base64.b64encode(salt + digest).decode()
 
 def password_matches(password, stored):
     try:
         raw = base64.b64decode(stored)
-        with _hash_slots:
+        with _hash_slots, memory_gate:
             digest = hashlib.scrypt(password.encode(), salt=raw[:16], n=16384, r=8, p=1)
         return hmac.compare_digest(digest, raw[16:])
     except (ValueError, TypeError):

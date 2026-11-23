@@ -3,7 +3,7 @@ from functools import lru_cache
 from io import BytesIO
 import json
 from pathlib import Path
-from threading import Lock
+from .runtime_limits import memory_gate
 import warnings
 
 BASE = Path(__file__).resolve().parent
@@ -11,7 +11,7 @@ MODEL_PATH = BASE / 'models' / 'rice_disease_mobilenetv3_finetuned.onnx'
 METADATA_PATH = BASE / 'models' / 'disease_metadata.json'
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 MAX_IMAGE_PIXELS = 12_000_000
-model_lock = Lock()
+model_lock = memory_gate
 
 
 def get_metadata():
@@ -66,21 +66,32 @@ def preprocess_image(image_bytes):
                     raise ValueError('Image must contain no more than 12 million pixels.')
                 if getattr(source, 'is_animated', False):
                     raise ValueError('Please upload a single, still image.')
-                image = source.convert('RGB')
                 if width <= height:
                     resized = (232, int(232 * height / width))
                 else:
                     resized = (int(232 * width / height), 232)
                 if resized[0] * resized[1] > MAX_IMAGE_PIXELS:
                     raise ValueError('Image aspect ratio is too extreme. Crop around the rice leaf.')
-                if image.size != resized:
-                    image = image.resize(resized, Image.Resampling.BILINEAR)
-                left = int(round((image.width - 224) / 2.0))
-                top = int(round((image.height - 224) / 2.0))
-                image = image.crop((left, top, left + 224, top + 224))
-                array = np.asarray(image, dtype=np.float32).transpose(2, 0, 1) / np.float32(255.0)
-                array = (array - np.array([.485, .456, .406], dtype=np.float32)[:, None, None]) / np.array([.229, .224, .225], dtype=np.float32)[:, None, None]
-                return np.ascontiguousarray(array[None, ...])
+                # RGB conversion copies an already-RGB JPEG's entire decoded
+                # image. Avoid that copy and release full-size buffers before
+                # allocating tensors or running ONNX. Pixel operations match
+                # the original preprocessing exactly.
+                image = source if source.mode == 'RGB' else source.convert('RGB')
+                if image is not source:
+                    source.close()
+                try:
+                    if image.size != resized:
+                        small = image.resize(resized, Image.Resampling.BILINEAR)
+                        image.close()
+                        image = small
+                    left = int(round((image.width - 224) / 2.0))
+                    top = int(round((image.height - 224) / 2.0))
+                    with image.crop((left, top, left + 224, top + 224)) as crop:
+                        array = np.asarray(crop, dtype=np.float32).transpose(2, 0, 1) / np.float32(255.0)
+                    array = (array - np.array([.485, .456, .406], dtype=np.float32)[:, None, None]) / np.array([.229, .224, .225], dtype=np.float32)[:, None, None]
+                    return np.ascontiguousarray(array[None, ...])
+                finally:
+                    image.close()
     except ValueError:
         raise
     except (OSError, SyntaxError, UnidentifiedImageError, Image.DecompressionBombError,
@@ -91,8 +102,8 @@ def preprocess_image(image_bytes):
 def predict_disease(image_bytes):
     import numpy as np
     with model_lock:
-        tensor = preprocess_image(image_bytes)
         session = load_disease_model()
+        tensor = preprocess_image(image_bytes)
         metadata = get_metadata()
         try:
             logits = session.run(None, {session.get_inputs()[0].name: tensor})[0][0]

@@ -8,10 +8,10 @@ import json
 import math
 from functools import lru_cache
 from pathlib import Path
-from threading import Lock
+from .runtime_limits import memory_gate
 
 BASE = Path(__file__).resolve().parent
-_lock = Lock()
+_lock = memory_gate
 
 
 @lru_cache(maxsize=1)
@@ -57,9 +57,9 @@ def validate_features(features):
 
 
 def predict(features):
-    import pandas as pd
     values = validate_features(features)
     with _lock:
+        import pandas as pd
         model = _model()
         # The original encoder stores season labels padded with spaces.
         seasons = model.named_steps["preprocessor"].named_transformers_["cat"].categories_[2]

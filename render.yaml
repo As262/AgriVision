@@ -33,3 +33,5 @@ services:
         value: "1"
       - key: NUMEXPR_NUM_THREADS
         value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
