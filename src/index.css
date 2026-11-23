@@ -355,3 +355,50 @@ details p { margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* Disease image screening shares the workspace theme and field layout. */
+.disease-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); gap: 24px; align-items: start; }
+.disease-upload > p { margin: 12px 0 22px; }
+.disease-upload input[type='file'] { padding: 13px; font-size: 12px; cursor: pointer; }
+.disease-upload input[type='file']::file-selector-button { background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 11px; margin-right: 12px; cursor: pointer; }
+.disease-preview { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 18px 0; background: var(--surface-soft); }
+.disease-preview img { display: block; width: 100%; max-height: 320px; object-fit: contain; border-radius: 6px; }
+.disease-preview figcaption { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; margin-top: 10px; }
+.disease-result h2 { margin: 14px 0; }
+.disease-result .result-value { font-size: 34px; }
+.disease-scores { display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0; }
+.disease-scores strong { font-family: Manrope, sans-serif; font-size: 25px; display: block; margin: 6px 0; }
+.disease-limitations { margin-top: 22px; }
+.disease-limitations ul { padding-left: 18px; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.disease-history { margin-top: 24px; }
+.disease-history td { max-width: 250px; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 1000px) { .disease-layout { grid-template-columns: 1fr; gap: 0; } }
+.admin-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.disease-entry { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.disease-entry h2 { margin: 10px 0; }
+.disease-entry p { max-width: 620px; font-size: 13px; }
+@media (max-width: 1200px) { .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .admin-stats { grid-template-columns: 1fr; } .disease-entry { flex-direction: column; align-items: stretch; } }
+/* Keep the disease result and its next steps together at every breakpoint. */
+.disease-result-column { min-width: 0; }
+.disease-next-steps { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 20px; }
+.disease-next-steps h3 { font-size: 18px; margin: 8px 0 12px; }
+.disease-next-steps .advice-action { padding: 17px; margin-top: 14px; background: var(--surface-soft); }
+.disease-next-steps .advice-action h3 { font-size: 15px; margin: 8px 0; }
+.disease-next-steps .advice-action ul { font-size: 12px; margin-top: 12px; }
+.disease-next-steps .plan-intro { padding: 18px; }
+.disease-next-steps .plan-intro p, .disease-next-steps > p { font-size: 12px; }
+.disease-next-steps .plan-meta { font-size: 10px; }
+.disease-next-steps .advice-check { padding: 17px; }
+.disease-next-steps .advice-check ul { font-size: 11px; }
+.disease-guidance-cautions { padding-left: 18px; margin: 15px 0; font-size: 11px; color: var(--muted); line-height: 1.8; }
+.disease-guidance-loading { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 12px; padding: 16px 0; }
+.disease-history .text-button { font-size: 11px; text-align: left; }
+.disease-advice-summary { margin: 18px 0; font-size: 13px; line-height: 1.75; }
+.disease-advice-action { border: 1px solid var(--border); border-radius: 9px; }
+.disease-advice-action ol { list-style: decimal; margin: 13px 0 0; padding-left: 19px; font-size: 12px; line-height: 1.8; }
+.disease-advice-action li + li { margin-top: 6px; }
+.disease-advice-cautions { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+.disease-advice-cautions .disease-guidance-cautions { list-style: disc; }
+.disease-advice-cautions h3 { font-size: 14px; }
+.disease-advice-action ul { list-style: disc; }

@@ -1,0 +1,14 @@
+{
+  "platform": "win32",
+  "budget_mb": 512,
+  "api_import_rss_mb": 69.98,
+  "yield_loaded_rss_mb": 225.41,
+  "both_models_loaded_rss_mb": 264.12,
+  "after_224x224_rss_mb": 272.02,
+  "after_2048x1536_rss_mb": 272.11,
+  "after_4000x3000_rss_mb": 272.19,
+  "after_101x313_rss_mb": 272.25,
+  "peak_working_set_mb": 398.68,
+  "torch_imported": false,
+  "caveat": "Local stress probe, not a Render Linux memory guarantee. Includes generated 12 MP image, both models, and two concurrent password hashes. One server worker and bounded image decoding are required."
+}

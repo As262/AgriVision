@@ -1,0 +1,43 @@
+# Only the Vite frontend and its build configuration belong in this upload.
+/*
+!src/
+!public/
+!index.html
+!package.json
+!package-lock.json
+!vite.config.js
+!postcss.config.js
+!tailwind.config.js
+!vercel.json
+!.vercelignore
+
+# Tests depend on backend fixtures and are run before deployment, not in Vite.
+src/**/*.test.*
+src/**/*.spec.*
+src/testSetup.js
+src/**/__tests__/
+
+# Defense in depth if the allowlist is extended later.
+backend/
+agrivision-disease/
+tmp/
+dist/
+node_modules/
+.git/
+.github/
+.vercel/
+.stitch-export/
+tests/
+exports/
+coverage/
+test-results/
+playwright-report/
+**/.env*
+**/*.pem
+**/*.key
+**/*.pkl
+**/*.pth
+**/*.pt
+**/*.onnx
+**/*.tflite
+**/__pycache__/

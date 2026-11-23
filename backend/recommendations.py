@@ -136,7 +136,7 @@ def bounded_context(prediction, goal):
         raise HTTPException(422, 'Prediction context is too large.')
     return encoded
 
-def provider_advice(context, model, api_key):
+def provider_advice(context, model, api_key, *, system_prompt=None, sanitizer=None):
     schema = Advice.model_json_schema()
     # Lengths are validated locally; keep the provider schema to its supported structural subset.
     def structural(value):
@@ -146,7 +146,7 @@ def provider_advice(context, model, api_key):
         if isinstance(value, list):
             return [structural(item) for item in value]
         return value
-    payload = {'model': model, 'messages': [{'role': 'system', 'content': SYSTEM_PROMPT}, {'role': 'user', 'content': context}],
+    payload = {'model': model, 'messages': [{'role': 'system', 'content': system_prompt or SYSTEM_PROMPT}, {'role': 'user', 'content': context}],
                'temperature': 0.2, 'max_completion_tokens': 1800,
                'response_format': {'type': 'json_schema', 'json_schema': {'name': 'farmer_yield_plan', 'strict': True, 'schema': structural(schema)}}}
     if model.startswith('openai/gpt-oss-'):
@@ -176,7 +176,7 @@ def provider_advice(context, model, api_key):
             if not isinstance(content, str) or len(content) > 14000:
                 raise ValueError('Invalid advice')
             advice = Advice.model_validate_json(content).model_dump()
-            return sanitize_advice(advice)
+            return (sanitizer or sanitize_advice)(advice)
         finally:
             response.close()
     except requests.Timeout:
@@ -186,39 +186,51 @@ def provider_advice(context, model, api_key):
     except (ValueError, KeyError, IndexError, TypeError, ValidationError):
         raise HTTPException(502, 'Groq returned an invalid plan. Please try again later.')
 
+def configured_model():
+    model = os.getenv('GROQ_MODEL', DEFAULT_MODEL).strip() or DEFAULT_MODEL
+    if len(model) > 150 or not re.fullmatch(r'[A-Za-z0-9._/-]+', model):
+        raise HTTPException(503, 'Groq model configuration is invalid.')
+    return model
+
+def user_generation_lock(user_id):
+    return _locks[int(hashlib.sha256(user_id.encode()).hexdigest(), 16) % len(_locks)]
+
+def reserve_generation(db, user_id, timestamp):
+    """Shared yield/disease budget; call only while holding user_generation_lock."""
+    api_key = os.getenv('GROQ_API_KEY', '').strip()
+    if not api_key:
+        raise HTTPException(503, 'AI planning is not available yet. Please contact the administrator or try again later.')
+    try:
+        daily_limit = int(os.getenv('GROQ_DAILY_LIMIT', '10'))
+        if not 1 <= daily_limit <= 100:
+            raise ValueError()
+    except ValueError:
+        raise HTTPException(503, 'Groq daily budget configuration is invalid.')
+    midnight = timestamp.replace(hour=0, minute=0, second=0, microsecond=0)
+    if db.recommendation_requests.count_documents({'user_id': user_id, 'created_at': {'$gte': timestamp - timedelta(minutes=1)}}) >= 3:
+        raise HTTPException(429, 'You can request three new plans per minute. Saved plans are still available.', headers={'Retry-After': '60'})
+    if db.recommendation_requests.count_documents({'user_id': user_id, 'created_at': {'$gte': midnight}}) >= daily_limit:
+        retry = str(max(1, int((midnight + timedelta(days=1) - timestamp).total_seconds())))
+        raise HTTPException(429, 'Your daily AI planning budget is used. Saved plans are still available.', headers={'Retry-After': retry})
+    # Failed attempts also consume budget, preventing retry storms across either feature.
+    db.recommendation_requests.insert_one({'user_id': user_id, 'created_at': timestamp})
+    return api_key
+
 def generate(data, user, db):
     user_id = str(user['_id'])
     prediction = owned_prediction(db, user_id, data.prediction_id)
     context = bounded_context(prediction, data.goal)
-    model = os.getenv('GROQ_MODEL', DEFAULT_MODEL).strip() or DEFAULT_MODEL
-    if len(model) > 150 or not re.fullmatch(r'[A-Za-z0-9._/-]+', model):
-        raise HTTPException(503, 'Groq model configuration is invalid.')
+    model = configured_model()
     cache_key = hashlib.sha256((GUARD_VERSION + '\n' + model + '\n' + context).encode()).hexdigest()
     # Fixed lock stripes bound memory and coalesce concurrent duplicate requests in the single Render worker.
-    with _locks[int(hashlib.sha256(user_id.encode()).hexdigest(), 16) % len(_locks)]:
+    with user_generation_lock(user_id):
         timestamp = utcnow()
         query = {'user_id': user_id, 'prediction_id': str(prediction['_id']), 'cache_key': cache_key,
                  'created_at': {'$gte': timestamp - timedelta(hours=24)}}
         cached = db.recommendations.find_one(query, sort=[('created_at', -1)])
         if cached:
             return public(cached, True)
-        api_key = os.getenv('GROQ_API_KEY', '').strip()
-        if not api_key:
-            raise HTTPException(503, 'AI planning is not available yet. Please contact the administrator or try again later.')
-        try:
-            daily_limit = int(os.getenv('GROQ_DAILY_LIMIT', '10'))
-            if not 1 <= daily_limit <= 100:
-                raise ValueError()
-        except ValueError:
-            raise HTTPException(503, 'Groq daily budget configuration is invalid.')
-        midnight = timestamp.replace(hour=0, minute=0, second=0, microsecond=0)
-        if db.recommendation_requests.count_documents({'user_id': user_id, 'created_at': {'$gte': timestamp - timedelta(minutes=1)}}) >= 3:
-            raise HTTPException(429, 'You can request three new plans per minute. Saved plans are still available.', headers={'Retry-After': '60'})
-        if db.recommendation_requests.count_documents({'user_id': user_id, 'created_at': {'$gte': midnight}}) >= daily_limit:
-            retry = str(max(1, int((midnight + timedelta(days=1) - timestamp).total_seconds())))
-            raise HTTPException(429, 'Your daily AI planning budget is used. Saved plans are still available.', headers={'Retry-After': retry})
-        # Reserve before the call: failed attempts also consume budget, preventing retry storms.
-        db.recommendation_requests.insert_one({'user_id': user_id, 'created_at': timestamp})
+        api_key = reserve_generation(db, user_id, timestamp)
         advice = provider_advice(context, model, api_key)
         record = {'user_id': user_id, 'prediction_id': str(prediction['_id']), 'goal': data.goal, 'advice': advice,
                   'model': model, 'created_at': utcnow(), 'cache_key': cache_key}

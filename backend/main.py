@@ -31,6 +31,8 @@ from pymongo.errors import DuplicateKeyError, PyMongoError
 app = FastAPI(title='AgriVision API', version='1.0.0')
 from .weather import router as weather_router
 app.include_router(weather_router)
+from .disease_routes import DiseaseUploadLimitMiddleware
+app.add_middleware(DiseaseUploadLimitMiddleware)
 origins = [v.strip() for v in os.getenv('FRONTEND_URL', 'http://localhost:5173').split(',') if v.strip()]
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=False,
                    allow_methods=['GET', 'POST', 'PATCH'], allow_headers=['Authorization', 'Content-Type'])
@@ -75,6 +77,8 @@ def get_db():
         db.users.create_index('email', unique=True)
         db.users.create_index('google_sub', unique=True, sparse=True)
         db.predictions.create_index([('user_id', 1), ('created_at', -1)])
+        db.disease_predictions.create_index([('user_id', 1), ('created_at', -1)])
+        db.disease_recommendations.create_index([('user_id', 1), ('prediction_id', 1), ('created_at', -1)])
         db.recommendations.create_index([('user_id', 1), ('prediction_id', 1), ('created_at', -1)])
         db.recommendation_requests.create_index([('user_id', 1), ('created_at', -1)])
         db.recommendation_requests.create_index('created_at', expireAfterSeconds=172800)
@@ -260,15 +264,20 @@ def predict(data: dict, user=Depends(current_user), db=Depends(get_db)):
     return public_prediction(record)
 
 @app.get('/api/predictions/{prediction_id}')
-def get_prediction(prediction_id: str, user=Depends(current_user), db=Depends(get_db)):
-    from .recommendations import owned_prediction
-    return public_prediction(owned_prediction(db, str(user['_id']), prediction_id))
+def prediction_detail(prediction_id: str, user=Depends(current_user), db=Depends(get_db)):
+    if not ObjectId.is_valid(prediction_id):
+        raise HTTPException(404, 'Prediction not found.')
+    record = db.predictions.find_one({'_id': ObjectId(prediction_id), 'user_id': str(user['_id'])})
+    if not record:
+        raise HTTPException(404, 'Prediction not found.')
+    return public_prediction(record)
 
 @app.get('/api/admin/overview')
 def admin_overview(user=Depends(admin_user), db=Depends(get_db)):
     roles = {role: db.users.count_documents({'role': role}) for role in ('admin', 'farmer', 'citizen')}
     from . import model_service
     return {'users_count': db.users.count_documents({}), 'predictions_count': db.predictions.count_documents({}),
+            'disease_predictions_count': db.disease_predictions.count_documents({}),
             'roles': roles, 'recent_predictions': [admin_prediction(p, db) for p in db.predictions.find().sort('created_at', -1).limit(20)],
             'model': model_service.get_metadata()}
 
@@ -290,3 +299,9 @@ def admin_users(limit: int = Query(50, ge=1, le=100), skip: int = Query(0, ge=0)
 
 from .recommendations import build_router
 app.include_router(build_router(current_user, get_db))
+
+from .disease_routes import build_router as disease_router
+app.include_router(disease_router(current_user, admin_user, get_db))
+
+from .disease_advice import build_router as disease_advice_router
+app.include_router(disease_advice_router(current_user, get_db))

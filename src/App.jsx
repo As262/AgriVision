@@ -9,6 +9,7 @@ import Login from './pages/Login.jsx'
 import Admin from './pages/Admin.jsx'
 import Weather from './pages/Weather.jsx'
 import Recommendations from './pages/Recommendations.jsx'
+import DiseaseDetection from './pages/DiseaseDetection.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
 function Protected({ admin = false, children }) {
   const { user, loading } = useAuth()
@@ -23,6 +24,7 @@ export default function App() {
     <Route element={<Protected><AppShell /></Protected>}>
       <Route path="/" element={<Dashboard />} />
       <Route path="/yield-prediction" element={<YieldPrediction />} />
+      <Route path="/disease-detection" element={<DiseaseDetection />} />
       <Route path="/history" element={<History />} />
       <Route path="/settings" element={<Settings />} />
       <Route path="/weather" element={<Weather />} />

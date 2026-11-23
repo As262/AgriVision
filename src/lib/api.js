@@ -2,7 +2,8 @@ const BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8000/api').repla
 let accessToken = null
 export function setToken(value) { accessToken = value }
 export async function api(path, options = {}) {
-  const response = await fetch(`${BASE}${path}`, { ...options, headers: { 'Content-Type': 'application/json', ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}), ...options.headers } })
+  const multipart = options.body instanceof FormData
+  const response = await fetch(`${BASE}${path}`, { ...options, headers: { ...(!multipart ? { 'Content-Type': 'application/json' } : {}), ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}), ...options.headers } })
   const data = await response.json().catch(() => ({}))
   if (!response.ok) {
     const detail = data.detail || data.message

@@ -1,0 +1,211 @@
+{
+  "name": "Rice leaf disease detection",
+  "architecture": "MobileNetV3-Large",
+  "version": "rice-mobilenetv3-fp32-f9d1659dbbe4",
+  "classes": [
+    "Bacterial Leaf Blight",
+    "Brown Spot",
+    "Healthy Rice Leaf",
+    "Leaf Blast",
+    "Leaf scald",
+    "Narrow Brown Leaf Spot",
+    "Rice Hispa",
+    "Sheath Blight"
+  ],
+  "checkpoint_sha256": "f9d1659dbbe44391154a3e48b4b833c07b2672854d8aabbbafb4a42f9534707a",
+  "runtime_artifact_sha256": "97f77e70da5ff65901ab66c5050bb54110b27ab9ffb72fdf898b17803f8be665",
+  "checkpoint_size_bytes": 17063577,
+  "runtime_size_bytes": 16839120,
+  "runtime": "ONNX Runtime CPU, FP32, one inference thread",
+  "retrained": false,
+  "quantized": false,
+  "preprocessing": {
+    "resize_short_edge": 232,
+    "center_crop": 224,
+    "interpolation": "PIL bilinear",
+    "color": "RGB",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "metrics": {
+    "status": "supplied_validation_only",
+    "best_val_macro_f1": 0.804127590102798,
+    "test_accuracy": null,
+    "note": "Validation macro F1 comes from the supplied checkpoint. Test images and split CSV are absent, so held-out performance could not be independently recomputed.",
+    "caveat": "Validation macro F1 comes from the supplied checkpoint. Test images and split CSV are absent, so held-out performance could not be independently recomputed.",
+    "supplied_confusion_matrix": {
+      "matrix": [
+        [
+          18,
+          0,
+          0,
+          3,
+          4,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          31,
+          3,
+          1,
+          1,
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          21,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          7,
+          0,
+          33,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          21,
+          2,
+          3,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          2,
+          0,
+          13,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          1,
+          0,
+          30,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          2,
+          1,
+          0,
+          34
+        ]
+      ],
+      "sample_count": 259,
+      "correct_count": 201,
+      "accuracy": 0.7760617760617761,
+      "source": "agrivision-disease/models/rice_disease_confusion_matrix_finetuned.png",
+      "source_sha256": "073f6142e8917762e3455343ff120c5a9194e1f86f2e36239775c748eb40e7b1",
+      "provenance": "Manually transcribed from the supplied finetuned confusion-matrix image, not rerun. The image contains no checkpoint hash or dataset provenance, so its link to this checkpoint cannot be independently verified."
+    }
+  },
+  "parity": {
+    "status": "passed",
+    "input_tensors_exact": true,
+    "probes": [
+      {
+        "size": [
+          224,
+          224
+        ],
+        "max_absolute_logit_error": 5.692243576049805e-06,
+        "same_top_class": true
+      },
+      {
+        "size": [
+          321,
+          245
+        ],
+        "max_absolute_logit_error": 3.0994415283203125e-06,
+        "same_top_class": true
+      },
+      {
+        "size": [
+          245,
+          321
+        ],
+        "max_absolute_logit_error": 3.7141144275665283e-06,
+        "same_top_class": true
+      },
+      {
+        "size": [
+          641,
+          480
+        ],
+        "max_absolute_logit_error": 5.334615707397461e-06,
+        "same_top_class": true
+      },
+      {
+        "size": [
+          480,
+          641
+        ],
+        "max_absolute_logit_error": 3.591179847717285e-06,
+        "same_top_class": true
+      },
+      {
+        "size": [
+          232,
+          232
+        ],
+        "max_absolute_logit_error": 6.67572021484375e-06,
+        "same_top_class": true
+      },
+      {
+        "size": [
+          17,
+          19
+        ],
+        "max_absolute_logit_error": 7.601454854011536e-06,
+        "same_top_class": true
+      },
+      {
+        "size": [
+          1024,
+          257
+        ],
+        "max_absolute_logit_error": 3.814697265625e-06,
+        "same_top_class": true
+      }
+    ],
+    "note": "Deterministic synthetic-image preprocessing and FP32 output parity; this is not a disease accuracy evaluation."
+  },
+  "limitations": [
+    "Rice classes only. Unrelated images still receive a rice class.",
+    "Softmax scores are not calibrated diagnostic probabilities.",
+    "No retraining, quantization, pretrained-weight download or dataset alteration was performed."
+  ]
+}

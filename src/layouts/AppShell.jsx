@@ -14,7 +14,7 @@ export default function AppShell() {
     document.addEventListener('keydown', closeOnEscape)
     return () => document.removeEventListener('keydown', closeOnEscape)
   }, [open])
-  const links = [['/', 'Overview'], ['/yield-prediction', 'Predict yield'], ['/recommendations', 'Recommendations'], ['/history', 'Prediction history'], ['/weather', 'Weather outlook'], ['/settings', 'My account']]
+  const links = [['/', 'Overview'], ['/yield-prediction', 'Predict yield'], ['/disease-detection', 'Disease detection'], ['/recommendations', 'Recommendations'], ['/history', 'Prediction history'], ['/weather', 'Weather outlook'], ['/settings', 'My account']]
   if (user.role === 'admin') links.push(['/admin', 'Admin panel'])
   const title = links.find(([to]) => to === pathname)?.[1] || 'Workspace'
   return <div className="app-layout">
